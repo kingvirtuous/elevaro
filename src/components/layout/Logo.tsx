@@ -3,11 +3,17 @@ import Link from "next/link";
 interface LogoProps {
   className?: string;
   showTagline?: boolean;
+  onClick?: () => void;
 }
 
-export function Logo({ className = "", showTagline = false }: LogoProps) {
+export function Logo({ className = "", showTagline = false, onClick }: LogoProps) {
   return (
-    <Link href="#home" className={`inline-flex flex-col ${className}`.trim()} aria-label="ELEVARO home">
+    <Link
+      href="/"
+      onClick={onClick}
+      className={`inline-flex flex-col ${className}`.trim()}
+      aria-label="ELEVARO home"
+    >
       <span className="text-xl font-semibold tracking-[0.28em] text-charcoal sm:text-2xl">
         ELEVARO
       </span>

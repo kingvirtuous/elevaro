@@ -1,5 +1,4 @@
-"use client";
-
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductCard } from "@/components/products/ProductCard";
@@ -7,10 +6,9 @@ import type { Product } from "@/types/product";
 
 interface NewArrivalsProps {
   products: Product[];
-  onQuickView: (product: Product) => void;
 }
 
-export function NewArrivals({ products, onQuickView }: NewArrivalsProps) {
+export function NewArrivals({ products }: NewArrivalsProps) {
   return (
     <section id="new-arrivals" className="bg-warm/35 py-20 sm:py-24">
       <Container>
@@ -21,17 +19,17 @@ export function NewArrivals({ products, onQuickView }: NewArrivalsProps) {
             description="Explore the latest additions to our technology collection."
             className="mx-0"
           />
-          <a
-            href="#featured-products"
+          <Link
+            href="/shop?sort=newest"
             className="text-sm font-medium text-charcoal underline decoration-border underline-offset-4 transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
           >
             View All
-          </a>
+          </Link>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} onQuickView={onQuickView} />
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </Container>

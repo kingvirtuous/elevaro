@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Search, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Search, X } from "lucide-react";
 import type { Product } from "@/types/product";
 import { formatNgn } from "@/lib/format";
 import { searchProducts } from "@/lib/search";
@@ -76,7 +77,7 @@ export function SearchDialog({
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-3 sm:p-4">
+        <div className="max-h-[55vh] overflow-y-auto p-3 sm:p-4">
           {query.trim() === "" ? (
             <p className="px-2 py-8 text-center text-sm text-muted">
               Start typing to search the ELEVARO demonstration catalogue.
@@ -123,6 +124,20 @@ export function SearchDialog({
               ))}
             </ul>
           )}
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <p className="text-xs text-muted">
+            Search the ELEVARO demonstration catalogue.
+          </p>
+          <Link
+            href={query.trim() ? `/shop?q=${encodeURIComponent(query.trim())}` : "/shop"}
+            onClick={onClose}
+            className="inline-flex items-center gap-2 font-medium text-charcoal transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+          >
+            {query.trim() ? "View all matching products" : "Browse the full shop"}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>

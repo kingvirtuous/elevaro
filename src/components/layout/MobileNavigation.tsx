@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { navItems } from "@/data/site";
 import { Logo } from "./Logo";
@@ -10,7 +12,18 @@ interface MobileNavigationProps {
   onClose: () => void;
 }
 
+function isNavItemActive(href: string, pathname: string): boolean {
+  if (href.includes("?") || href.includes("#")) return false;
+  if (href === "/") return pathname === "/";
+  if (href === "/shop") {
+    return pathname === "/shop" || pathname.startsWith("/shop/") || pathname.startsWith("/products/");
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
@@ -42,7 +55,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
         className={`absolute top-0 right-0 h-full w-[min(340px,100vw)] border-l border-border bg-white px-6 py-6 shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between">
-          <Logo />
+          <Logo onClick={onClose} />
           <button
             type="button"
             onClick={onClose}
@@ -53,16 +66,23 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
           </button>
         </div>
         <nav className="mt-12 flex flex-col" aria-label="Mobile primary">
-          {navItems.map((item) => (
-            <a
-              key={item.href + item.label}
-              href={item.href}
-              onClick={onClose}
-              className="border-b border-border py-4 text-base font-medium text-charcoal transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const active = isNavItemActive(item.href, pathname);
+
+            return (
+              <Link
+                key={item.href + item.label}
+                href={item.href}
+                onClick={onClose}
+                aria-current={active ? "page" : undefined}
+                className={`border-b border-border py-4 text-base font-medium transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
+                  active ? "text-charcoal" : "text-muted"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
         <p className="mt-10 text-sm leading-6 text-muted">
           Premium electronics, thoughtfully curated for how you live, work, and play.

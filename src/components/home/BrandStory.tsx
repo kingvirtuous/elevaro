@@ -10,7 +10,7 @@ export function BrandStory() {
           <div className="relative lg:col-span-6">
             <div className="relative aspect-[4/4.8] overflow-hidden bg-warm sm:aspect-[4/4.2]">
               <Image
-                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80"
+                src="/images/brand-story.jpg"
                 alt="Modern workspace with premium technology devices"
                 fill
                 className="object-cover"
@@ -41,7 +41,7 @@ export function BrandStory() {
               feels premium, clear, and trustworthy.
             </p>
             <div className="mt-8">
-              <Button href="#services" variant="secondary">
+              <Button href="/#services" variant="secondary">
                 Learn About Our Experience
               </Button>
             </div>

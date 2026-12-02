@@ -18,10 +18,10 @@ export function HeroSection() {
             that transforms how you work, create and connect.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button href="#featured-products" size="lg">
+            <Button href="/shop" size="lg">
               Explore Collection
             </Button>
-            <Button href="#new-arrivals" variant="secondary" size="lg">
+            <Button href="/shop?sort=newest" variant="secondary" size="lg">
               Discover What&apos;s New
             </Button>
           </div>
@@ -43,7 +43,7 @@ export function HeroSection() {
             <div className="absolute -top-6 -left-6 hidden h-24 w-24 border border-champagne/40 lg:block" aria-hidden="true" />
             <div className="relative aspect-[4/4.5] overflow-hidden bg-warm sm:aspect-[5/4] lg:aspect-[4/4.6]">
               <Image
-                src="https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&w=1600&q=80"
+                src="/images/hero.jpg"
                 alt="Premium consumer electronics arranged in a clean studio setting"
                 fill
                 priority

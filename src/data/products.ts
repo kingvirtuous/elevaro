@@ -14,7 +14,7 @@ export const products: Product[] = [
     originalPrice: 2550000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/apple-iphone-16-pro.jpg",
     ],
     rating: 4.9,
     reviewCount: 128,
@@ -41,7 +41,7 @@ export const products: Product[] = [
     price: 2350000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/samsung-galaxy-s25-ultra.jpg",
     ],
     rating: 4.8,
     reviewCount: 96,
@@ -68,7 +68,7 @@ export const products: Product[] = [
     price: 2850000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/apple-macbook-air-m4.jpg",
     ],
     rating: 4.9,
     reviewCount: 84,
@@ -95,7 +95,7 @@ export const products: Product[] = [
     price: 3950000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/asus-rog-zephyrus-g16.jpg",
     ],
     rating: 4.7,
     reviewCount: 52,
@@ -122,7 +122,7 @@ export const products: Product[] = [
     originalPrice: 720000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/sony-wh-1000xm5.jpg",
     ],
     rating: 4.8,
     reviewCount: 143,
@@ -149,7 +149,7 @@ export const products: Product[] = [
     price: 920000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/apple-watch-series-10.jpg",
     ],
     rating: 4.7,
     reviewCount: 67,
@@ -175,7 +175,7 @@ export const products: Product[] = [
     price: 1250000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/sony-playstation-5.jpg",
     ],
     rating: 4.9,
     reviewCount: 211,
@@ -202,7 +202,7 @@ export const products: Product[] = [
     price: 295000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/jbl-charge-5.jpg",
     ],
     rating: 4.6,
     reviewCount: 74,
@@ -228,7 +228,7 @@ export const products: Product[] = [
     price: 3150000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=1200&q=80",
+      "/images/products/lg-oled-c4-55.jpg",
     ],
     rating: 4.8,
     reviewCount: 39,

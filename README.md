@@ -1,19 +1,22 @@
 # ELEVARO — Technology, Elevated.
 
-ELEVARO is a premium electronics e-commerce landing page built as a Phase 1 portfolio project. It showcases a polished, responsive storefront experience for a Nigerian electronics retailer, with demonstration catalogue data and frontend-only interactions.
+ELEVARO is a premium electronics e-commerce storefront built as a phased portfolio project. It showcases a polished, responsive experience for a Nigerian electronics retailer, using demonstration catalogue data and frontend-only interactions.
 
-## Phase 1 Scope
+## Current Scope — Phase 2
 
-This phase implements the **project foundation and customer-facing landing page** only.
+Phases 1 and 2 deliver the brand foundation, landing page, and a navigable frontend storefront.
 
 Included:
 - Next.js App Router + TypeScript + Tailwind CSS foundation
 - ELEVARO brand design system (light theme)
-- Responsive premium homepage with all planned Phase 1 sections
-- Local demonstration product/category data model
-- Search dialog, category filtering, product quick view
+- Responsive premium homepage
+- Full shop catalogue at `/shop`
+- Six category catalogues at `/shop/[category]`
+- Product detail pages at `/products/[slug]`
+- URL-backed search, brand, availability, and sort filtering
+- Global search and quick view via a shared storefront provider
 - Newsletter frontend validation with demo-only submission feedback
-- Basic SEO metadata and accessibility fundamentals
+- Route-specific SEO metadata, custom 404 page, and accessibility fundamentals
 
 Not included (future phases):
 - Backend/API, database, auth, cart persistence, checkout, payments
@@ -57,32 +60,49 @@ npm run lint
 npm run build
 ```
 
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page and curated collections |
+| `/shop` | Full catalogue with filters and sorting |
+| `/shop/phones-tablets` | Category catalogue example |
+| `/products/apple-iphone-16-pro` | Product detail example |
+
 ## Project Structure
 
 ```text
 src/
-  app/                 # App Router layout, page, global styles
+  app/
+    shop/               # Full catalogue and category routes
+    products/           # Product detail routes
+    layout.tsx          # Global storefront shell and metadata
   components/
-    layout/            # Announcement bar, header, nav, footer, logo
-    home/              # Homepage sections and client orchestration
-    products/          # Product card and quick view
-    ui/                # Reusable UI primitives (container, button, etc.)
-  data/                # Demo products, categories, site config
-  lib/                 # Formatting and search utilities
-  types/               # TypeScript domain types
+    layout/             # Announcement bar, header, nav, footer, logo
+    home/               # Homepage sections and client orchestration
+    products/           # Product card, grid, quick view, detail view
+    providers/          # Shared storefront search/quick-view state
+    shop/               # Catalogue filters, sorting, category navigation
+    ui/                 # Reusable UI primitives
+  data/                 # Demo products, categories, site config
+  lib/                  # Catalogue, formatting, and search utilities
+  types/                # TypeScript domain types
 docs/
   PRD.md
   PHASE-1.md
+  PHASE-2.md
 public/
-  images/              # Local image assets (if used)
+  images/               # Local product, category, and editorial imagery
 ```
 
-## Key Phase 1 Features
+## Key Features
 
-- **Responsive navigation** with accessible mobile drawer
-- **Search dialog** over local demo catalogue (name, brand, category, description)
-- **Category filtering** with active state and clear filter
-- **Product quick view** modal with demo specifications
+- **Responsive navigation** with accessible mobile drawer and active route states
+- **Catalogue filtering** by keyword, brand, availability, category, and sort
+- **Shareable catalogue URLs** for filtered and sorted views
+- **Product detail pages** with specifications, related products, and demo disclosures
+- **Global search dialog** over the local demo catalogue with full-shop result links
+- **Quick view** over product cards, with links into the full product experience
 - **Newsletter form** with Zod validation, loading/success/error states, and explicit demo notice
 - **NGN formatting** via `Intl.NumberFormat` (no float money math)
 
@@ -91,13 +111,14 @@ public/
 - Product prices, ratings, review counts, and availability are **illustrative demonstration data**.
 - No real delivery guarantees, certifications, partnerships, or verified business claims are presented.
 - External social links are placeholders.
-- Remote images are loaded from configured Unsplash sources for visual quality in Phase 1.
+- Product, category, and editorial imagery is stored locally under `public/images` for reliable, offline-safe rendering.
 
 ## Documentation
 
 - `docs/PRD.md` — product requirements summary
-- `docs/PHASE-1.md` — Phase 1 implementation details, decisions, and limitations
+- `docs/PHASE-1.md` — landing page implementation details
+- `docs/PHASE-2.md` — storefront architecture, routes, and verification
 
 ## Next Milestone
 
-**Phase 2**: transition into complete storefront architecture (routing/catalog structure, reusable commerce primitives), followed by backend/database integration in later phases.
+**Phase 3**: backend API, PostgreSQL, Drizzle ORM, and authentication, followed by commerce flows in later phases.

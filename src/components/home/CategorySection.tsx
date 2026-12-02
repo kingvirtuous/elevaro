@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -53,10 +54,9 @@ export function CategorySection({ selectedCategory, onSelectCategory }: Category
           {categories.map((category) => {
             const active = selectedCategory === category.slug;
             return (
-              <button
+              <Link
                 key={category.id}
-                type="button"
-                onClick={() => onSelectCategory(category.slug)}
+                href={category.href}
                 className={`group relative overflow-hidden border text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
                   active ? "border-charcoal" : "border-border hover:border-[#d1d1cc]"
                 }`}
@@ -77,12 +77,12 @@ export function CategorySection({ selectedCategory, onSelectCategory }: Category
                     <h3 className="mt-2 text-2xl font-semibold tracking-tight">{category.name}</h3>
                     <p className="mt-2 max-w-sm text-sm leading-6 text-white/85">{category.description}</p>
                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">
-                      {active ? "Selected" : "Explore category"}
+                      Explore category
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </span>
                   </div>
                 </div>
-              </button>
+              </Link>
             );
           })}
         </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "ghost";
@@ -46,6 +47,15 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
     const { href, ...anchorProps } = elementProps as AnchorHTMLAttributes<HTMLAnchorElement> & {
       href: string;
     };
+
+    if (href.startsWith("/") || href.startsWith("#")) {
+      return (
+        <Link href={href} className={classes} {...anchorProps}>
+          {children}
+        </Link>
+      );
+    }
+
     return (
       <a href={href} className={classes} {...anchorProps}>
         {children}

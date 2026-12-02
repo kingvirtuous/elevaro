@@ -9,14 +9,12 @@ interface FeaturedProductsProps {
   products: Product[];
   selectedCategory: ProductCategorySlug | "all";
   onSelectCategory: (category: ProductCategorySlug | "all") => void;
-  onQuickView: (product: Product) => void;
 }
 
 export function FeaturedProducts({
   products,
   selectedCategory,
   onSelectCategory,
-  onQuickView,
 }: FeaturedProductsProps) {
   const filtered =
     selectedCategory === "all"
@@ -48,7 +46,7 @@ export function FeaturedProducts({
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} onQuickView={onQuickView} />
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
 

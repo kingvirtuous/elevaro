@@ -19,7 +19,7 @@ export function PromotionalBanner() {
             </p>
             <div className="mt-8">
               <Button
-                href="#new-arrivals"
+                href="/shop?sort=newest"
                 variant="secondary"
                 className="border-white text-white hover:bg-white hover:text-charcoal"
               >
@@ -29,7 +29,7 @@ export function PromotionalBanner() {
           </div>
           <div className="relative min-h-[320px] sm:min-h-[420px]">
             <Image
-              src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=80"
+              src="/images/promotional.jpg"
               alt="Premium technology setup with modern electronics"
               fill
               className="object-cover"

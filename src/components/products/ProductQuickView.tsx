@@ -2,8 +2,10 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import { X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, X } from "lucide-react";
 import type { Product } from "@/types/product";
+import { getAvailabilityLabel } from "@/lib/catalog";
 import { formatNgn } from "@/lib/format";
 
 interface ProductQuickViewProps {
@@ -73,6 +75,9 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
             ) : null}
           </div>
           <p className="mt-4 text-sm leading-7 text-muted sm:text-base">{product.description}</p>
+          <p className="mt-4 text-xs font-medium tracking-[0.12em] text-muted uppercase">
+            {getAvailabilityLabel(product.availability)}
+          </p>
 
           <div className="mt-6 border-t border-border pt-6">
             <p className="text-xs font-semibold tracking-[0.16em] text-charcoal uppercase">
@@ -88,9 +93,27 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
             </dl>
           </div>
 
-          <p className="mt-6 text-xs leading-6 text-muted">
+          <div className="mt-7 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center">
+            <Link
+              href={`/products/${product.slug}`}
+              onClick={onClose}
+              className="inline-flex h-11 items-center justify-center gap-2 bg-charcoal px-5 text-sm font-medium text-white transition hover:bg-[#2a2a2a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2"
+            >
+              View full details
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={`/shop/${product.category}`}
+              onClick={onClose}
+              className="inline-flex h-11 items-center justify-center border border-charcoal px-5 text-sm font-medium text-charcoal transition hover:bg-charcoal hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              Shop category
+            </Link>
+          </div>
+
+          <p className="mt-5 text-xs leading-6 text-muted">
             Demonstration catalogue item. Pricing, ratings, and availability are illustrative and not
-            live retail data. Checkout is not available in Phase 1.
+            live retail data. Checkout is not available in this phase.
           </p>
         </div>
       </div>

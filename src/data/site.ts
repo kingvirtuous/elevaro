@@ -10,11 +10,11 @@ import type { FooterLinkGroup, NavItem, ServiceHighlight, TrustItem } from "@/ty
 export const announcementMessage = "Discover exceptional technology. Experience ELEVARO.";
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "#home" },
-  { label: "Shop", href: "#featured-products" },
-  { label: "Categories", href: "#categories" },
-  { label: "New Arrivals", href: "#new-arrivals" },
-  { label: "About", href: "#about" },
+  { label: "Home", href: "/" },
+  { label: "Shop", href: "/shop" },
+  { label: "Categories", href: "/#categories" },
+  { label: "New Arrivals", href: "/shop?sort=newest" },
+  { label: "About", href: "/#about" },
 ];
 
 export const trustItems: TrustItem[] = [
@@ -71,36 +71,37 @@ export const footerGroups: FooterLinkGroup[] = [
   {
     title: "Shop",
     links: [
-      { label: "Phones & Tablets", href: "#categories" },
-      { label: "Computers & Laptops", href: "#categories" },
-      { label: "Audio", href: "#categories" },
-      { label: "Gaming", href: "#categories" },
-      { label: "Wearables", href: "#categories" },
-      { label: "Home Electronics", href: "#categories" },
+      { label: "All Products", href: "/shop" },
+      { label: "Phones & Tablets", href: "/shop/phones-tablets" },
+      { label: "Computers & Laptops", href: "/shop/computers-laptops" },
+      { label: "Audio & Accessories", href: "/shop/audio-accessories" },
+      { label: "Gaming", href: "/shop/gaming" },
+      { label: "Wearables", href: "/shop/wearables" },
+      { label: "TV & Home Electronics", href: "/shop/tv-home-electronics" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Contact", href: "#newsletter" },
-      { label: "Careers (Coming Soon)", href: "#footer" },
+      { label: "About", href: "/#about" },
+      { label: "Contact", href: "/#newsletter" },
+      { label: "Careers (Coming Soon)", href: "/#footer" },
     ],
   },
   {
     title: "Customer Support",
     links: [
-      { label: "FAQs", href: "#services" },
-      { label: "Shipping Information", href: "#services" },
-      { label: "Returns & Refunds", href: "#services" },
-      { label: "Warranty Information", href: "#services" },
+      { label: "FAQs", href: "/#services" },
+      { label: "Shipping Information", href: "/#services" },
+      { label: "Returns & Refunds", href: "/#services" },
+      { label: "Warranty Information", href: "/#services" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy Policy", href: "#footer" },
-      { label: "Terms & Conditions", href: "#footer" },
+      { label: "Privacy Policy", href: "/#footer" },
+      { label: "Terms & Conditions", href: "/#footer" },
     ],
   },
 ];
