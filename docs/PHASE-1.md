@@ -51,6 +51,18 @@ Phase 1 implements the project foundation and premium customer-facing landing pa
 - Accessible labels/aria for icon buttons, dialogs, mobile nav
 - Keyboard support for Escape/close interactions and form controls
 
+## Verification
+
+- `npm run lint` passes with no reported issues
+- `npm run build` completes successfully and prerenders `/` as static content
+- Responsive checks at 375, 390, 430, 768, 1024, 1280, and 1440 px show no horizontal overflow
+- Search opens/focuses, returns results, and closes with Escape
+- Category filtering updates the product grid and exposes a clear-filter action
+- Product quick view opens and closes with Escape
+- Newsletter rejects invalid email input and shows demo success feedback for valid input
+- Mobile navigation opens and closes with scroll lock and Escape support
+- Final browser pass reports no console errors or failed network requests
+
 ## Known Limitations
 
 - No backend, auth, cart, checkout, payments, or persistent user data
