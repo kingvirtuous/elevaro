@@ -33,21 +33,28 @@ type ButtonAsLink = CommonProps &
   AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
 export function Button(props: ButtonAsButton | ButtonAsLink) {
-  const { variant = "primary", size = "md", className = "", children } = props;
+  const {
+    variant = "primary",
+    size = "md",
+    className = "",
+    children,
+    ...elementProps
+  } = props;
   const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`.trim();
 
   if ("href" in props && props.href) {
-    const { href, ...rest } = props;
+    const { href, ...anchorProps } = elementProps as AnchorHTMLAttributes<HTMLAnchorElement> & {
+      href: string;
+    };
     return (
-      <a href={href} className={classes} {...rest}>
+      <a href={href} className={classes} {...anchorProps}>
         {children}
       </a>
     );
   }
 
-  const buttonProps = props as ButtonAsButton;
   return (
-    <button className={classes} {...buttonProps}>
+    <button className={classes} {...(elementProps as ButtonHTMLAttributes<HTMLButtonElement>)}>
       {children}
     </button>
   );

@@ -38,6 +38,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
+        inert={!open}
         className={`absolute top-0 right-0 h-full w-[min(340px,100vw)] border-l border-border bg-white px-6 py-6 shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between">

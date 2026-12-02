@@ -14,7 +14,7 @@ export const products: Product[] = [
     originalPrice: 2550000,
     currency: "NGN",
     images: [
-      "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1200&q=80",
     ],
     rating: 4.9,
     reviewCount: 128,

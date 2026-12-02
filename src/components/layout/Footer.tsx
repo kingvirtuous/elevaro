@@ -38,7 +38,7 @@ export function Footer() {
                 </h3>
                 <ul className="mt-4 space-y-3">
                   {group.links.map((link) => (
-                    <li key={group.label}>
+                    <li key={`${group.title}-${link.label}`}>
                       <a
                         href={link.href}
                         className="text-sm text-muted transition hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
