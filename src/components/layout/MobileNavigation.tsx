@@ -1,0 +1,72 @@
+"use client";
+
+import { useEffect } from "react";
+import { X } from "lucide-react";
+import { navItems } from "@/data/site";
+import { Logo } from "./Logo";
+
+interface MobileNavigationProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
+  return (
+    <div
+      className={`fixed inset-0 z-[70] lg:hidden ${open ? "" : "pointer-events-none"}`}
+      aria-hidden={!open}
+    >
+      <div
+        className={`absolute inset-0 bg-charcoal/20 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        onClick={onClose}
+      />
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        className={`absolute top-0 right-0 h-full w-[min(340px,100vw)] border-l border-border bg-white px-6 py-6 shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}
+      >
+        <div className="flex items-center justify-between">
+          <Logo />
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-muted transition hover:bg-warm hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            aria-label="Close menu"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <nav className="mt-12 flex flex-col" aria-label="Mobile primary">
+          {navItems.map((item) => (
+            <a
+              key={item.href + item.label}
+              href={item.href}
+              onClick={onClose}
+              className="border-b border-border py-4 text-base font-medium text-charcoal transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <p className="mt-10 text-sm leading-6 text-muted">
+          Premium electronics, thoughtfully curated for how you live, work, and play.
+        </p>
+      </aside>
+    </div>
+  );
+}
