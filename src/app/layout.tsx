@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { StorefrontProvider } from "@/components/providers/StorefrontProvider";
 import { products } from "@/data/products";
+import { getSessionUser } from "@/lib/auth/session";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -36,9 +37,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const user = await getSessionUser();
+
   return (
     <html lang="en" className={`${manrope.variable} h-full`}>
       <body className="min-h-full bg-white text-charcoal antialiased">
@@ -50,7 +53,7 @@ export default function RootLayout({
             Skip to main content
           </a>
           <AnnouncementBar />
-          <Header />
+          <Header user={user} />
           <main id="main-content">{children}</main>
           <Footer />
         </StorefrontProvider>

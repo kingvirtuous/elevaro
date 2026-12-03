@@ -3,13 +3,15 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import { UserRound, X } from "lucide-react";
 import { navItems } from "@/data/site";
+import type { AuthUser } from "@/types/auth";
 import { Logo } from "./Logo";
 
 interface MobileNavigationProps {
   open: boolean;
   onClose: () => void;
+  user: AuthUser | null;
 }
 
 function isNavItemActive(href: string, pathname: string): boolean {
@@ -21,8 +23,10 @@ function isNavItemActive(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
+export function MobileNavigation({ open, onClose, user }: MobileNavigationProps) {
   const pathname = usePathname();
+  const accountHref = user ? "/account" : "/login";
+  const accountLabel = user ? "My account" : "Sign in";
 
   useEffect(() => {
     if (!open) return;
@@ -83,6 +87,14 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
               </Link>
             );
           })}
+          <Link
+            href={accountHref}
+            onClick={onClose}
+            className="flex items-center gap-2 border-b border-border py-4 text-base font-medium text-charcoal transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+          >
+            <UserRound className="h-4 w-4" aria-hidden="true" />
+            {user ? `My account (${user.name.split(" ")[0]})` : accountLabel}
+          </Link>
         </nav>
         <p className="mt-10 text-sm leading-6 text-muted">
           Premium electronics, thoughtfully curated for how you live, work, and play.

@@ -27,9 +27,17 @@ export function NewsletterSection() {
   const onSubmit = async (values: NewsletterValues) => {
     setStatus("idle");
     try {
-      // Demo-only submission: no backend/email service connected in Phase 1.
-      await new Promise((resolve) => setTimeout(resolve, 700));
-      console.info("Newsletter demo submission:", values.email);
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+
       setStatus("success");
       reset();
     } catch {
@@ -90,7 +98,8 @@ export function NewsletterSection() {
 
               {status === "success" ? (
                 <p className="mt-3 text-sm text-success" role="status">
-                  Thanks for your interest. This is a Phase 1 demo form — no email was added to a mailing list.
+                  You&apos;re on the list. We&apos;ll be in touch with new arrivals and selected
+                  offers.
                 </p>
               ) : null}
               {status === "error" ? (
@@ -100,7 +109,8 @@ export function NewsletterSection() {
               ) : null}
 
               <p id="newsletter-demo-note" className="mt-4 text-xs leading-6 text-muted">
-                Demo frontend only. Newsletter subscriptions are not connected to a live email service yet.
+                Demonstration storefront. Subscriptions are stored in the ELEVARO demo database and
+                are not connected to a live email service.
               </p>
             </form>
           </div>

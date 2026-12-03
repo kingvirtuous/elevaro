@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { CatalogView } from "@/components/shop/CatalogView";
-import { products } from "@/data/products";
+import { parseCatalogFilters, type CatalogSearchParams } from "@/lib/catalog";
 import {
-  filterCatalogProducts,
-  getProductBrands,
-  parseCatalogFilters,
-  type CatalogSearchParams,
-} from "@/lib/catalog";
+  countProductsFromDb,
+  listCategoriesFromDb,
+  listProductBrandsFromDb,
+  listProductsFromDb,
+} from "@/lib/db/catalog";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Shop All Technology",
@@ -20,8 +22,13 @@ interface ShopPageProps {
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
   const filters = parseCatalogFilters(await searchParams);
-  const filteredProducts = filterCatalogProducts(products, filters);
-  const brands = getProductBrands(products);
+
+  const [filteredProducts, scopeCount, brands, categories] = await Promise.all([
+    listProductsFromDb({ filters }),
+    countProductsFromDb(),
+    listProductBrandsFromDb(),
+    listCategoriesFromDb(),
+  ]);
 
   return (
     <CatalogView
@@ -30,8 +37,9 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
       basePath="/shop"
       filters={filters}
       products={filteredProducts}
-      scopeCount={products.length}
+      scopeCount={scopeCount}
       brands={brands}
+      categories={categories}
     />
   );
 }

@@ -1,16 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, Search } from "lucide-react";
+import Link from "next/link";
+import { Menu, Search, UserRound } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import type { AuthUser } from "@/types/auth";
 import { Logo } from "./Logo";
 import { DesktopNavigation } from "./DesktopNavigation";
 import { MobileNavigation } from "./MobileNavigation";
 
-export function Header() {
+interface HeaderProps {
+  user: AuthUser | null;
+}
+
+export function Header({ user }: HeaderProps) {
   const { openSearch } = useStorefront();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const accountHref = user ? "/account" : "/login";
+  const accountLabel = user ? `Account: ${user.name}` : "Sign in";
 
   return (
     <>
@@ -19,6 +27,16 @@ export function Header() {
           <Logo />
           <DesktopNavigation />
           <div className="flex items-center gap-1 sm:gap-2">
+            <Link
+              href={accountHref}
+              className="inline-flex h-10 items-center gap-2 rounded-sm px-2 text-charcoal transition hover:bg-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:px-3"
+              aria-label={accountLabel}
+            >
+              <UserRound className="h-5 w-5" aria-hidden="true" />
+              <span className="hidden text-sm font-medium sm:inline">
+                {user ? user.name.split(" ")[0] : "Sign in"}
+              </span>
+            </Link>
             <button
               type="button"
               onClick={openSearch}
@@ -41,7 +59,7 @@ export function Header() {
         </Container>
       </header>
 
-      <MobileNavigation open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <MobileNavigation open={mobileOpen} onClose={() => setMobileOpen(false)} user={user} />
     </>
   );
 }

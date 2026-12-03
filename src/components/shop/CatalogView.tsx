@@ -17,6 +17,7 @@ interface CatalogViewProps {
   title: string;
   description: string;
   category?: Category;
+  categories: Category[];
   basePath: string;
   filters: CatalogFilterState;
   products: Product[];
@@ -28,6 +29,7 @@ export function CatalogView({
   title,
   description,
   category,
+  categories,
   basePath,
   filters,
   products,
@@ -67,7 +69,11 @@ export function CatalogView({
         </Container>
       </section>
 
-      <CategoryNavigation activeCategory={category?.slug} filters={filters} />
+      <CategoryNavigation
+        activeCategory={category?.slug}
+        filters={filters}
+        categories={categories}
+      />
 
       <section className="bg-white py-10 sm:py-14">
         <Container>

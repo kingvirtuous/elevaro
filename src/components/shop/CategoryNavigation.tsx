@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { categories } from "@/data/categories";
 import { buildCatalogHref, type CatalogFilters } from "@/lib/catalog";
-import type { ProductCategorySlug } from "@/types/product";
+import type { Category, ProductCategorySlug } from "@/types/product";
 
 interface CategoryNavigationProps {
   activeCategory?: ProductCategorySlug;
   filters: CatalogFilters;
+  categories: Category[];
 }
 
-export function CategoryNavigation({ activeCategory, filters }: CategoryNavigationProps) {
+export function CategoryNavigation({
+  activeCategory,
+  filters,
+  categories,
+}: CategoryNavigationProps) {
   return (
     <nav aria-label="Shop categories" className="border-y border-border bg-white">
       <Container className="flex gap-2 overflow-x-auto py-3">

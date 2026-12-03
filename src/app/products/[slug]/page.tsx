@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/products/ProductDetail";
-import { products } from "@/data/products";
 import {
-  getCategoryBySlug,
-  getProductBySlug,
-  getRelatedProducts,
-} from "@/lib/catalog";
+  getCategoryFromDb,
+  getProductFromDb,
+  listRelatedProductsFromDb,
+} from "@/lib/db/catalog";
+
+export const dynamic = "force-dynamic";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
-}
-
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductFromDb(slug);
 
   if (!product) return {};
 
@@ -37,15 +32,15 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductFromDb(slug);
 
   if (!product) notFound();
 
-  const category = getCategoryBySlug(product.category);
+  const category = await getCategoryFromDb(product.category);
 
   if (!category) notFound();
 
-  const relatedProducts = getRelatedProducts(product);
+  const relatedProducts = await listRelatedProductsFromDb(product);
 
   return (
     <ProductDetail product={product} category={category} relatedProducts={relatedProducts} />

@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CatalogView } from "@/components/shop/CatalogView";
-import { categories } from "@/data/categories";
-import { products } from "@/data/products";
+import { parseCatalogFilters, type CatalogSearchParams } from "@/lib/catalog";
 import {
-  filterCatalogProducts,
-  getCategoryBySlug,
-  getProductBrands,
-  getProductsByCategory,
-  parseCatalogFilters,
-  type CatalogSearchParams,
-} from "@/lib/catalog";
+  countProductsFromDb,
+  getCategoryFromDb,
+  listCategoriesFromDb,
+  listProductBrandsFromDb,
+  listProductsFromDb,
+} from "@/lib/db/catalog";
+
+export const dynamic = "force-dynamic";
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
   searchParams: Promise<CatalogSearchParams>;
 }
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return categories.map((category) => ({ category: category.slug }));
-}
-
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category: slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getCategoryFromDb(slug);
 
   if (!category) return {};
 
@@ -37,24 +31,29 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
 export default async function CategoryPage({ params, searchParams }: CategoryPageProps) {
   const { category: slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getCategoryFromDb(slug);
 
   if (!category) notFound();
 
   const filters = parseCatalogFilters(await searchParams);
-  const scopedProducts = getProductsByCategory(products, category.slug);
-  const filteredProducts = filterCatalogProducts(scopedProducts, filters);
-  const brands = getProductBrands(scopedProducts);
+
+  const [filteredProducts, scopeCount, brands, categories] = await Promise.all([
+    listProductsFromDb({ category: category.slug, filters }),
+    countProductsFromDb({ category: category.slug }),
+    listProductBrandsFromDb(category.slug),
+    listCategoriesFromDb(),
+  ]);
 
   return (
     <CatalogView
       title={category.name}
       description={category.description}
       category={category}
+      categories={categories}
       basePath={`/shop/${category.slug}`}
       filters={filters}
       products={filteredProducts}
-      scopeCount={scopedProducts.length}
+      scopeCount={scopeCount}
       brands={brands}
     />
   );

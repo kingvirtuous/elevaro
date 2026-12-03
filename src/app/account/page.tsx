@@ -1,0 +1,153 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { LogOut, ShieldCheck, ShoppingBag, UserRound } from "lucide-react";
+import { logoutAction } from "@/app/(auth)/actions";
+import { Button } from "@/components/ui/Button";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Container } from "@/components/ui/Container";
+import { getSessionUser } from "@/lib/auth/session";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "My Account",
+  description: "Manage your ELEVARO account details.",
+};
+
+const dateFormatter = new Intl.DateTimeFormat("en-NG", { dateStyle: "long" });
+
+export default async function AccountPage() {
+  const user = await getSessionUser();
+
+  if (!user) redirect("/login?next=/account");
+
+  const firstName = user.name.split(" ")[0] ?? user.name;
+  const initials = user.name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+
+  return (
+    <>
+      <section className="border-b border-border bg-[#fbfbfa] py-10 sm:py-14">
+        <Container>
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "My account" }]} />
+          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.22em] text-champagne uppercase">
+                Account
+              </p>
+              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-charcoal sm:text-5xl">
+                Welcome back, {firstName}.
+              </h1>
+              <p className="mt-4 max-w-xl text-base leading-7 text-muted">
+                Your account is live in the ELEVARO demo database. Order history and saved checkout
+                details arrive in a later phase.
+              </p>
+            </div>
+            <form action={logoutAction}>
+              <Button type="submit" variant="secondary" size="md">
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                Sign out
+              </Button>
+            </form>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-14 sm:py-20">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[300px_1fr] lg:gap-10">
+            <aside className="h-fit border border-border bg-white p-6">
+              <div
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-charcoal text-xl font-semibold text-white"
+                aria-hidden="true"
+              >
+                {initials || "E"}
+              </div>
+              <p className="mt-5 text-lg font-semibold text-charcoal">{user.name}</p>
+              <p className="mt-1 text-sm text-muted">{user.email}</p>
+              <p className="mt-4 inline-flex border border-border bg-warm px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] text-charcoal uppercase">
+                {user.role === "admin" ? "Administrator" : "Customer account"}
+              </p>
+              <p className="mt-5 text-xs leading-6 text-muted">
+                Member since {dateFormatter.format(user.createdAt)}
+              </p>
+            </aside>
+
+            <div className="space-y-6">
+              <div className="border border-border bg-white p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <UserRound className="h-5 w-5 text-champagne" aria-hidden="true" />
+                  <h2 className="text-lg font-semibold tracking-tight text-charcoal">
+                    Profile details
+                  </h2>
+                </div>
+                <dl className="mt-6 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+                  <div className="border-b border-border py-4">
+                    <dt className="text-xs tracking-[0.1em] text-muted uppercase">Full name</dt>
+                    <dd className="mt-1 text-sm font-medium text-charcoal">{user.name}</dd>
+                  </div>
+                  <div className="border-b border-border py-4">
+                    <dt className="text-xs tracking-[0.1em] text-muted uppercase">Email</dt>
+                    <dd className="mt-1 text-sm font-medium text-charcoal">{user.email}</dd>
+                  </div>
+                  <div className="border-b border-border py-4">
+                    <dt className="text-xs tracking-[0.1em] text-muted uppercase">Account type</dt>
+                    <dd className="mt-1 text-sm font-medium text-charcoal">
+                      {user.role === "admin" ? "Administrator" : "Customer"}
+                    </dd>
+                  </div>
+                  <div className="border-b border-border py-4">
+                    <dt className="text-xs tracking-[0.1em] text-muted uppercase">Joined</dt>
+                    <dd className="mt-1 text-sm font-medium text-charcoal">
+                      {dateFormatter.format(user.createdAt)}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="border border-border bg-white p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <ShoppingBag className="h-5 w-5 text-champagne" aria-hidden="true" />
+                  <h2 className="text-lg font-semibold tracking-tight text-charcoal">
+                    Order history
+                  </h2>
+                </div>
+                <p className="mt-3 text-sm leading-7 text-muted">
+                  No orders yet. Cart, checkout, and order history are planned for Phase 4 of the
+                  ELEVARO build.
+                </p>
+                <Button href="/shop" variant="secondary" size="sm" className="mt-5">
+                  Explore the catalogue
+                </Button>
+              </div>
+
+              <div className="border border-border bg-warm/40 p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="h-5 w-5 text-champagne" aria-hidden="true" />
+                  <h2 className="text-lg font-semibold tracking-tight text-charcoal">
+                    Session security
+                  </h2>
+                </div>
+                <p className="mt-3 text-sm leading-7 text-muted">
+                  Your password is stored as a salted scrypt hash, and this browser holds an
+                  httpOnly session cookie. Sessions expire after 30 days.
+                </p>
+                <Link
+                  href="/shop"
+                  className="mt-5 inline-flex text-sm font-medium text-charcoal underline decoration-border underline-offset-4 transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                >
+                  Continue shopping
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}
