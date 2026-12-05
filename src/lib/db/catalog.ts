@@ -28,7 +28,7 @@ function toCategory(row: typeof categories.$inferSelect): Category {
   };
 }
 
-function toProduct(row: typeof products.$inferSelect): Product {
+export function toProduct(row: typeof products.$inferSelect): Product {
   return {
     id: row.id,
     slug: row.slug,
@@ -155,6 +155,13 @@ export async function countProductsFromDb(options: ProductQueryOptions = {}): Pr
 export async function getProductFromDb(slug: string): Promise<Product | undefined> {
   const db = await getDb();
   const rows = await db.select().from(products).where(eq(products.slug, slug)).limit(1);
+
+  return rows[0] ? toProduct(rows[0]) : undefined;
+}
+
+export async function getProductByIdFromDb(id: string): Promise<Product | undefined> {
+  const db = await getDb();
+  const rows = await db.select().from(products).where(eq(products.id, id)).limit(1);
 
   return rows[0] ? toProduct(rows[0]) : undefined;
 }

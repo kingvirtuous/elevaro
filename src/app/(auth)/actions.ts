@@ -9,6 +9,7 @@ import {
 import { AuthError, authenticateUser, registerUser } from "@/lib/auth/service";
 import { createSession, destroySession } from "@/lib/auth/session";
 import { loginSchema, registerSchema } from "@/lib/auth/validation";
+import { clearCartSession, mergeCartForUser } from "@/lib/commerce/cart";
 
 function readValue(formData: FormData, key: string): string {
   const value = formData.get(key);
@@ -46,6 +47,7 @@ export async function loginAction(
   }
 
   await createSession(user.id);
+  await mergeCartForUser(user.id);
   redirect(safeRedirectPath(formData.get("next"), "/account"));
 }
 
@@ -73,6 +75,7 @@ export async function registerAction(
   try {
     const user = await registerUser(parsed.data);
     await createSession(user.id);
+    await mergeCartForUser(user.id);
   } catch (error) {
     if (error instanceof AuthError) {
       return {
@@ -96,6 +99,9 @@ export async function registerAction(
 }
 
 export async function logoutAction(): Promise<void> {
+  // Keep the account cart in the database for the next sign-in, but detach
+  // this browser from it so a guest on the same device starts fresh.
+  await clearCartSession();
   await destroySession();
   redirect("/");
 }

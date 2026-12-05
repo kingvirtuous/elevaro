@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { StorefrontProvider } from "@/components/providers/StorefrontProvider";
 import { products } from "@/data/products";
 import { getSessionUser } from "@/lib/auth/session";
+import { getCartItemCount } from "@/lib/commerce/cart";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -41,6 +42,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const user = await getSessionUser();
+  const cartCount = await getCartItemCount();
 
   return (
     <html lang="en" className={`${manrope.variable} h-full`}>
@@ -53,7 +55,7 @@ export default async function RootLayout({
             Skip to main content
           </a>
           <AnnouncementBar />
-          <Header user={user} />
+          <Header user={user} cartCount={cartCount} />
           <main id="main-content">{children}</main>
           <Footer />
         </StorefrontProvider>

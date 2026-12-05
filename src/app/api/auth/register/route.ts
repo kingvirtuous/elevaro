@@ -3,6 +3,7 @@ import { collectFieldErrors } from "@/lib/auth/action-state";
 import { AuthError, registerUser } from "@/lib/auth/service";
 import { createSession } from "@/lib/auth/session";
 import { registerSchema } from "@/lib/auth/validation";
+import { mergeCartForUser } from "@/lib/commerce/cart";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,7 @@ export async function POST(request: Request) {
   try {
     const user = await registerUser(parsed.data);
     await createSession(user.id);
+    await mergeCartForUser(user.id);
 
     return NextResponse.json({ user }, { status: 201 });
   } catch (error) {
