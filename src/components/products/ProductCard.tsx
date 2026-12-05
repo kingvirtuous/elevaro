@@ -6,6 +6,7 @@ import { ArrowUpRight, Eye } from "lucide-react";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
 import type { Product } from "@/types/product";
 import { formatNgn } from "@/lib/format";
+import { AddToCartButton } from "./AddToCartButton";
 
 interface ProductCardProps {
   product: Product;
@@ -83,13 +84,16 @@ export function ProductCard({ product }: ProductCardProps) {
             <Eye className="h-4 w-4" aria-hidden="true" />
             Quick view
           </button>
-          <Link
-            href={productHref}
-            className="inline-flex items-center gap-2 text-sm font-medium text-charcoal transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-          >
-            Details
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex items-center gap-3">
+            <AddToCartButton productId={product.id} variant="compact" />
+            <Link
+              href={productHref}
+              className="inline-flex items-center gap-2 text-sm font-medium text-charcoal transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              Details
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </article>

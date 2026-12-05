@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, Search, UserRound } from "lucide-react";
+import { Menu, Search, ShoppingBag, UserRound } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
 import type { AuthUser } from "@/types/auth";
@@ -12,9 +12,10 @@ import { MobileNavigation } from "./MobileNavigation";
 
 interface HeaderProps {
   user: AuthUser | null;
+  cartCount: number;
 }
 
-export function Header({ user }: HeaderProps) {
+export function Header({ user, cartCount }: HeaderProps) {
   const { openSearch } = useStorefront();
   const [mobileOpen, setMobileOpen] = useState(false);
   const accountHref = user ? "/account" : "/login";
@@ -46,6 +47,20 @@ export function Header({ user }: HeaderProps) {
             >
               <Search className="h-5 w-5" />
             </button>
+            <Link
+              href="/cart"
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm text-charcoal transition hover:bg-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+              aria-label={
+                cartCount > 0 ? `Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}` : "Cart"
+              }
+            >
+              <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+              {cartCount > 0 ? (
+                <span className="absolute -top-0.5 -right-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-champagne px-1 text-[10px] font-semibold leading-none text-white">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              ) : null}
+            </Link>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -59,7 +74,12 @@ export function Header({ user }: HeaderProps) {
         </Container>
       </header>
 
-      <MobileNavigation open={mobileOpen} onClose={() => setMobileOpen(false)} user={user} />
+      <MobileNavigation
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        user={user}
+        cartCount={cartCount}
+      />
     </>
   );
 }

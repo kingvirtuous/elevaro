@@ -3,10 +3,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LogOut, ShieldCheck, ShoppingBag, UserRound } from "lucide-react";
 import { logoutAction } from "@/app/(auth)/actions";
+import { OrderHistoryList } from "@/components/orders/OrderHistoryList";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { getSessionUser } from "@/lib/auth/session";
+import { listOrdersForUser } from "@/lib/commerce/orders";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +23,8 @@ export default async function AccountPage() {
   const user = await getSessionUser();
 
   if (!user) redirect("/login?next=/account");
+
+  const recentOrders = await listOrdersForUser(user.id, 3);
 
   const firstName = user.name.split(" ")[0] ?? user.name;
   const initials = user.name
@@ -44,8 +48,7 @@ export default async function AccountPage() {
                 Welcome back, {firstName}.
               </h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-muted">
-                Your account is live in the ELEVARO demo database. Order history and saved checkout
-                details arrive in a later phase.
+                Manage your account, review recent orders, and keep track of your ELEVARO purchases.
               </p>
             </div>
             <form action={logoutAction}>
@@ -111,19 +114,25 @@ export default async function AccountPage() {
               </div>
 
               <div className="border border-border bg-white p-6 sm:p-8">
-                <div className="flex items-center gap-3">
-                  <ShoppingBag className="h-5 w-5 text-champagne" aria-hidden="true" />
-                  <h2 className="text-lg font-semibold tracking-tight text-charcoal">
-                    Order history
-                  </h2>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <ShoppingBag className="h-5 w-5 text-champagne" aria-hidden="true" />
+                    <h2 className="text-lg font-semibold tracking-tight text-charcoal">
+                      Recent orders
+                    </h2>
+                  </div>
+                  {recentOrders.length > 0 ? (
+                    <Link
+                      href="/account/orders"
+                      className="text-sm font-medium text-charcoal underline decoration-border underline-offset-4 transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                    >
+                      View all orders
+                    </Link>
+                  ) : null}
                 </div>
-                <p className="mt-3 text-sm leading-7 text-muted">
-                  No orders yet. Cart, checkout, and order history are planned for Phase 4 of the
-                  ELEVARO build.
-                </p>
-                <Button href="/shop" variant="secondary" size="sm" className="mt-5">
-                  Explore the catalogue
-                </Button>
+                <div className="mt-5">
+                  <OrderHistoryList orders={recentOrders} />
+                </div>
               </div>
 
               <div className="border border-border bg-warm/40 p-6 sm:p-8">

@@ -8,6 +8,7 @@ import { serviceHighlights } from "@/data/site";
 import { getAvailabilityLabel } from "@/lib/catalog";
 import { formatNgn } from "@/lib/format";
 import type { Category, Product } from "@/types/product";
+import { AddToCartButton } from "./AddToCartButton";
 import { ProductGrid } from "./ProductGrid";
 
 interface ProductDetailProps {
@@ -90,10 +91,8 @@ export function ProductDetail({ product, category, relatedProducts }: ProductDet
 
               <p className="mt-6 text-base leading-8 text-muted">{product.description}</p>
 
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Button href={`/shop/${category.slug}`} size="lg">
-                  Shop {category.name}
-                </Button>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <AddToCartButton productId={product.id} className="w-full sm:w-auto" />
                 <Button href="/shop" variant="secondary" size="lg">
                   Continue shopping
                 </Button>
@@ -105,8 +104,8 @@ export function ProductDetail({ product, category, relatedProducts }: ProductDet
                   <div>
                     <p className="text-sm font-semibold text-charcoal">Demonstration product page</p>
                     <p className="mt-1 text-xs leading-6 text-muted">
-                      Pricing, availability, and reviews are illustrative. Cart and checkout are
-                      planned for a later phase.
+                      Pricing, availability, and reviews are illustrative. Checkout uses a simulated
+                      payment, so no real card is ever charged.
                     </p>
                   </div>
                 </div>

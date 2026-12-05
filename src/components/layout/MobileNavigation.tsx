@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { UserRound, X } from "lucide-react";
+import { ShoppingBag, UserRound, X } from "lucide-react";
 import { navItems } from "@/data/site";
 import type { AuthUser } from "@/types/auth";
 import { Logo } from "./Logo";
@@ -12,6 +12,7 @@ interface MobileNavigationProps {
   open: boolean;
   onClose: () => void;
   user: AuthUser | null;
+  cartCount: number;
 }
 
 function isNavItemActive(href: string, pathname: string): boolean {
@@ -23,7 +24,7 @@ function isNavItemActive(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function MobileNavigation({ open, onClose, user }: MobileNavigationProps) {
+export function MobileNavigation({ open, onClose, user, cartCount }: MobileNavigationProps) {
   const pathname = usePathname();
   const accountHref = user ? "/account" : "/login";
   const accountLabel = user ? "My account" : "Sign in";
@@ -87,6 +88,19 @@ export function MobileNavigation({ open, onClose, user }: MobileNavigationProps)
               </Link>
             );
           })}
+          <Link
+            href="/cart"
+            onClick={onClose}
+            className="flex items-center gap-2 border-b border-border py-4 text-base font-medium text-charcoal transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+          >
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            Cart
+            {cartCount > 0 ? (
+              <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-champagne px-1.5 text-[11px] font-semibold leading-none text-white">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            ) : null}
+          </Link>
           <Link
             href={accountHref}
             onClick={onClose}
