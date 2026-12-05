@@ -2,9 +2,9 @@
 
 ELEVARO is a premium electronics e-commerce storefront built as a phased portfolio project. It pairs a polished, responsive storefront with a real PostgreSQL data layer, Drizzle ORM, JSON APIs, and credential authentication for a Nigerian electronics retailer.
 
-## Current Scope — Phase 3
+## Current Scope — Phase 4
 
-Phases 1–3 deliver the brand foundation, landing page, navigable storefront, and a real backend.
+Phases 1–4 deliver the brand foundation, landing page, navigable storefront, a real backend, and a complete simulated commerce flow.
 
 Included:
 - Next.js App Router + TypeScript + Tailwind CSS foundation
@@ -20,16 +20,21 @@ Included:
 - REST API for products, categories, authentication, newsletter, and health
 - Account registration, sign-in, sessions, and a protected `/account` page
 - Persisted newsletter subscriptions
+- Database-backed carts with guest and account cart merging
+- Cart page with quantity controls and server-calculated totals
+- Checkout with validated delivery details and simulated payment
+- Persisted orders, order confirmation pages, and customer order history
+- Cart counts in the desktop header and mobile navigation
 - Route-specific SEO metadata, custom 404 page, and accessibility fundamentals
 
 Not included (future phases):
-- Cart persistence, checkout, payments, order management
-- Admin dashboard, inventory/customer management
-- Real newsletter/email delivery, AI shopping assistant
+- Admin dashboard, inventory/customer management, order status tooling
+- Real payment gateway integration, real email delivery, AI shopping assistant
+- Production hardening: rate limiting, email verification, password reset
 
 ## Tech Stack
 
-- **Framework**: Next.js 16 (App Router)
+- **Framework**: Next.js 16 (App Router, Server Actions)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4
 - **Icons**: Lucide React
@@ -88,7 +93,11 @@ npm run build
 | `/products/apple-iphone-16-pro` | Product detail example |
 | `/login` | Sign in |
 | `/register` | Create an account |
-| `/account` | Protected account overview |
+| `/cart` | Cart lines, quantity controls, and totals |
+| `/checkout` | Delivery details and simulated payment |
+| `/orders/[orderNumber]` | Order confirmation and detail |
+| `/account` | Protected account overview with recent orders |
+| `/account/orders` | Protected order history |
 | `/api/products` | Paginated and filterable product API |
 | `/api/categories` | Category API |
 | `/api/auth/session` | Current session API |
@@ -101,7 +110,10 @@ npm run build
 src/
   app/
     (auth)/             # Auth server actions
-    account/            # Protected account page
+    account/            # Protected account and order history
+    cart/               # Cart page and cart server actions
+    checkout/           # Checkout page and order server action
+    orders/             # Order confirmation and detail routes
     api/                # Product, category, auth, newsletter, health APIs
     login/              # Sign-in page
     register/           # Registration page
@@ -110,9 +122,12 @@ src/
     layout.tsx          # Global storefront shell and metadata
   components/
     auth/               # Auth shell and forms
+    cart/               # Cart line items and order totals
+    checkout/           # Checkout form
+    orders/             # Order status badges and history list
     layout/             # Announcement bar, header, nav, footer, logo
     home/               # Homepage sections and client orchestration
-    products/           # Product card, grid, quick view, detail view
+    products/           # Product card, grid, quick view, detail, add to cart
     providers/          # Shared storefront search/quick-view state
     shop/               # Catalogue filters, sorting, category navigation
     ui/                 # Reusable UI primitives
@@ -120,6 +135,7 @@ src/
   db/                   # Drizzle schema, PGlite client, seed pipeline
   lib/
     auth/               # Password, session, validation, and auth service
+    commerce/           # Cart, order, totals, cookies, and checkout validation
     db/                 # Database query layer
   types/                # TypeScript domain types
 drizzle/                # Generated SQL migrations and metadata
@@ -129,6 +145,7 @@ docs/
   PHASE-1.md
   PHASE-2.md
   PHASE-3.md
+  PHASE-4.md
 public/
   images/               # Local product, category, and editorial imagery
 ```
@@ -143,6 +160,10 @@ public/
 - **Global search dialog** over the demo catalogue with full-shop result links
 - **Quick view** over product cards, with links into the full product experience
 - **Authentication** with scrypt password hashing, httpOnly session cookies, and protected account pages
+- **Persistent carts** with guest carts that merge into the account cart on sign-in
+- **Server-priced cart and checkout** with quantity controls, free-shipping progress, and no client-trusted totals
+- **Simulated checkout** supporting card (marked paid) and pay-on-delivery (payment pending)
+- **Order history** with confirmation pages, immutable purchase snapshots, and protected customer history
 - **Newsletter form** with Zod validation, loading/success/error states, and persisted subscribers
 - **NGN formatting** via `Intl.NumberFormat` (no float money math)
 
@@ -150,6 +171,7 @@ public/
 
 - Product prices, ratings, review counts, and availability are **illustrative demonstration data**.
 - No real delivery guarantees, certifications, partnerships, or verified business claims are presented.
+- Payments are simulated; no card details are collected and no real charge is made.
 - External social links are placeholders.
 - Product, category, and editorial imagery is stored locally under `public/images` for reliable, offline-safe rendering.
 - PGlite stores local data under `.data/`, which is ignored by git. The catalogue is seeded from `src/data` on first run.
@@ -160,7 +182,8 @@ public/
 - `docs/PHASE-1.md` — landing page implementation details
 - `docs/PHASE-2.md` — storefront architecture, routes, and verification
 - `docs/PHASE-3.md` — database, API, authentication, and verification
+- `docs/PHASE-4.md` — cart, checkout, simulated payments, and order history
 
 ## Next Milestone
 
-**Phase 4**: cart, checkout, payments, orders, and customer account commerce flows.
+**Phase 5**: admin dashboard, inventory and customer management, order fulfilment tooling, and production hardening.
