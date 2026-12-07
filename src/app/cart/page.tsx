@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import { ArrowRight, ShoppingCart } from "lucide-react";
 import { clearCartAction } from "@/app/cart/actions";
 import { CartLineItem } from "@/components/cart/CartLineItem";
 import { OrderTotals } from "@/components/cart/OrderTotals";
@@ -48,7 +48,7 @@ export default async function CartPage() {
           {isEmpty ? (
             <div className="mx-auto max-w-lg border border-border bg-warm/40 p-10 text-center">
               <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-champagne">
-                <ShoppingBag className="h-6 w-6" aria-hidden="true" />
+                <ShoppingCart className="h-6 w-6" aria-hidden="true" />
               </span>
               <h2 className="mt-6 text-2xl font-semibold tracking-tight text-charcoal">
                 Your cart is empty

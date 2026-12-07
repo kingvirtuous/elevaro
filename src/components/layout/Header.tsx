@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, Search, ShoppingBag, UserRound } from "lucide-react";
+import { Menu, Search, ShoppingCart, UserRound } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
 import type { AuthUser } from "@/types/auth";
@@ -54,7 +54,7 @@ export function Header({ user, cartCount }: HeaderProps) {
                 cartCount > 0 ? `Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}` : "Cart"
               }
             >
-              <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+              <ShoppingCart className="h-5 w-5" aria-hidden="true" />
               {cartCount > 0 ? (
                 <span className="absolute -top-0.5 -right-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-champagne px-1 text-[10px] font-semibold leading-none text-white">
                   {cartCount > 99 ? "99+" : cartCount}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { LogOut, ShieldCheck, ShoppingBag, UserRound } from "lucide-react";
+import { LogOut, ShieldCheck, ShoppingCart, UserRound } from "lucide-react";
 import { logoutAction } from "@/app/(auth)/actions";
 import { OrderHistoryList } from "@/components/orders/OrderHistoryList";
 import { Button } from "@/components/ui/Button";
@@ -116,7 +116,7 @@ export default async function AccountPage() {
               <div className="border border-border bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <ShoppingBag className="h-5 w-5 text-champagne" aria-hidden="true" />
+                    <ShoppingCart className="h-5 w-5 text-champagne" aria-hidden="true" />
                     <h2 className="text-lg font-semibold tracking-tight text-charcoal">
                       Recent orders
                     </h2>

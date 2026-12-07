@@ -39,7 +39,7 @@ Phase 1 implements the project foundation and premium customer-facing landing pa
 ## Design System
 
 - Charcoal/white/warm/muted/border/champagne palette via CSS variables and Tailwind theme tokens
-- Manrope typography via `next/font`
+- Manrope typography self-hosted from `public/fonts` via `@font-face` (no runtime Google Fonts dependency)
 - Light theme only; no dark mode
 - Subtle borders, restrained motion, visible focus rings, reduced-motion support
 

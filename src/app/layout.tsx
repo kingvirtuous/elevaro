@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -8,12 +7,6 @@ import { products } from "@/data/products";
 import { getSessionUser } from "@/lib/auth/session";
 import { getCartItemCount } from "@/lib/commerce/cart";
 import "./globals.css";
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -45,7 +38,7 @@ export default async function RootLayout({
   const cartCount = await getCartItemCount();
 
   return (
-    <html lang="en" className={`${manrope.variable} h-full`}>
+    <html lang="en" className="h-full">
       <body className="min-h-full bg-white text-charcoal antialiased">
         <StorefrontProvider products={products}>
           <a

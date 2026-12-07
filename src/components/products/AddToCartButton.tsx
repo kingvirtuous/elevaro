@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { Check, Loader2, ShoppingBag } from "lucide-react";
+import { Check, Loader2, ShoppingCart } from "lucide-react";
 import { addToCartAction } from "@/app/cart/actions";
 import { Button } from "@/components/ui/Button";
 import {
@@ -62,7 +62,7 @@ export function AddToCartButton({
           {isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
           )}
         </button>
       </form>
@@ -86,7 +86,7 @@ export function AddToCartButton({
             </>
           ) : (
             <>
-              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+              <ShoppingCart className="h-4 w-4" aria-hidden="true" />
               Add to cart
             </>
           )}
