@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Complete your ELEVARO order with a simulated payment.",
+  description: "Complete your ELEVARO order with secure delivery and payment options.",
 };
 
 export default async function CheckoutPage() {
@@ -43,8 +43,7 @@ export default async function CheckoutPage() {
               Complete your order
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-muted">
-              Enter your delivery details below. Payments are simulated for this demonstration
-              storefront, so no real card is charged.
+              Enter your delivery details below to complete your order.
             </p>
           </div>
         </Container>

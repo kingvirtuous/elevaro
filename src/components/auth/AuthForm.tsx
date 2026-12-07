@@ -110,11 +110,6 @@ export function AuthForm({ mode, next }: AuthFormProps) {
             ? "Create account"
             : "Sign in"}
       </Button>
-
-      <p className="text-xs leading-6 text-muted">
-        Demonstration accounts are stored in the local embedded database. Passwords are hashed with
-        scrypt and never stored in plain text.
-      </p>
     </form>
   );
 }

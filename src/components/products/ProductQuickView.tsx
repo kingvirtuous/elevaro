@@ -82,7 +82,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
 
           <div className="mt-6 border-t border-border pt-6">
             <p className="text-xs font-semibold tracking-[0.16em] text-charcoal uppercase">
-              Demonstration specifications
+              Specifications
             </p>
             <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
               {product.specifications.map((spec) => (
@@ -116,8 +116,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
           </div>
 
           <p className="mt-5 text-xs leading-6 text-muted">
-            Demonstration catalogue item. Pricing, ratings, and availability are illustrative and not
-            live retail data. Checkout uses a simulated payment.
+            Pricing and availability are subject to change.
           </p>
         </div>
       </div>

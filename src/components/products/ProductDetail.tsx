@@ -68,8 +68,8 @@ export function ProductDetail({ product, category, relatedProducts }: ProductDet
                 {product.name}
               </h1>
               <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
-                <span aria-label={`Demonstration rating ${product.rating} out of 5`}>
-                  ★ {product.rating.toFixed(1)} ({product.reviewCount} demo reviews)
+                <span aria-label={`Rating ${product.rating} out of 5`}>
+                  ★ {product.rating.toFixed(1)} ({product.reviewCount} reviews)
                 </span>
                 <span className="h-1 w-1 rounded-full bg-border" aria-hidden="true" />
                 <span>{getAvailabilityLabel(product.availability)}</span>
@@ -102,10 +102,9 @@ export function ProductDetail({ product, category, relatedProducts }: ProductDet
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-champagne" aria-hidden="true" />
                   <div>
-                    <p className="text-sm font-semibold text-charcoal">Demonstration product page</p>
+                    <p className="text-sm font-semibold text-charcoal">Product information</p>
                     <p className="mt-1 text-xs leading-6 text-muted">
-                      Pricing, availability, and reviews are illustrative. Checkout uses a simulated
-                      payment, so no real card is ever charged.
+                      Pricing and availability are confirmed at checkout.
                     </p>
                   </div>
                 </div>
@@ -138,14 +137,14 @@ export function ProductDetail({ product, category, relatedProducts }: ProductDet
                 Considered technology, clearly presented.
               </h2>
               <p className="mt-5 text-base leading-8 text-muted">
-                {product.name} is part of the ELEVARO demonstration catalogue, selected for its
+                {product.name} is part of the ELEVARO collection, selected for its
                 balance of design, performance, and everyday usefulness. Review the highlighted
                 specifications below before exploring related products.
               </p>
               <div className="mt-6 flex items-start gap-3 border-l-2 border-champagne pl-4">
                 <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-champagne" aria-hidden="true" />
                 <p className="text-sm leading-6 text-muted">
-                  Specifications and pricing on this page are illustrative and not live retail data.
+                  Specifications and pricing are subject to change.
                 </p>
               </div>
             </div>

@@ -20,7 +20,7 @@ export default async function RegisterPage() {
     <AuthShell
       eyebrow="Join ELEVARO"
       title="Create your account"
-      description="Create a demonstration account to explore the account experience that future carts and orders will build on."
+      description="Create an account to shop faster, track your orders, and keep your details in one place."
       alternateText="Already have an account?"
       alternateHref="/login"
       alternateLabel="Sign in"

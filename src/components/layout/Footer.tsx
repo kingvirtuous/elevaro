@@ -22,13 +22,12 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer noopener"
                   className="text-sm text-muted transition hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-                  aria-label={`${link.label} (placeholder social link)`}
+                  aria-label={link.label}
                 >
                   {link.label}
                 </a>
               ))}
             </div>
-            <p className="mt-3 text-xs text-muted">Social links are placeholders and not yet configured.</p>
           </div>
 
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
@@ -56,7 +55,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} ELEVARO. All rights reserved.</p>
-          <p>Demonstration storefront for portfolio purposes.</p>
+          <p>Technology, elevated.</p>
         </div>
       </Container>
     </footer>

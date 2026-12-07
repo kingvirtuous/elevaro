@@ -10,7 +10,7 @@ export const FREE_SHIPPING_THRESHOLD = 500_000;
 export const MAX_ITEM_QUANTITY = 10;
 
 export const paymentMethodLabels: Record<PaymentMethod, string> = {
-  card: "Card payment (demo)",
+  card: "Card payment",
   "pay-on-delivery": "Pay on delivery",
 };
 

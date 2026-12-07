@@ -132,7 +132,7 @@ export function CatalogView({
                   </h2>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">
                     Try a different search term, brand, or availability option to see more of the
-                    ELEVARO demonstration catalogue.
+                    ELEVARO catalogue.
                   </p>
                   <Link
                     href={buildCatalogHref(basePath, defaultCatalogFilters)}

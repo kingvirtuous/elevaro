@@ -80,7 +80,7 @@ export function SearchDialog({
         <div className="max-h-[55vh] overflow-y-auto p-3 sm:p-4">
           {query.trim() === "" ? (
             <p className="px-2 py-8 text-center text-sm text-muted">
-              Start typing to search the ELEVARO demonstration catalogue.
+              Start typing to search the ELEVARO catalogue.
             </p>
           ) : results.length === 0 ? (
             <p className="px-2 py-8 text-center text-sm text-muted">
@@ -128,7 +128,7 @@ export function SearchDialog({
 
         <div className="flex flex-col gap-3 border-t border-border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <p className="text-xs text-muted">
-            Search the ELEVARO demonstration catalogue.
+            Search the ELEVARO catalogue.
           </p>
           <Link
             href={query.trim() ? `/shop?q=${encodeURIComponent(query.trim())}` : "/shop"}

@@ -233,7 +233,7 @@ export function CheckoutForm({ defaultFullName, defaultEmail }: CheckoutFormProp
           Payment
         </legend>
         <p className="mt-3 text-sm leading-6 text-muted">
-          Payments in this demonstration store are simulated. No real card is charged.
+          Choose how you&apos;d like to pay for your order.
         </p>
         <div className="mt-4 grid gap-3">
           <label
@@ -253,13 +253,10 @@ export function CheckoutForm({ defaultFullName, defaultEmail }: CheckoutFormProp
             <span className="flex-1">
               <span className="flex items-center gap-2 text-sm font-semibold text-charcoal">
                 <CreditCard className="h-4 w-4 text-champagne" aria-hidden="true" />
-                Card payment (demo)
-                <span className="border border-border bg-warm px-2 py-0.5 text-[10px] font-medium tracking-[0.08em] text-muted uppercase">
-                  Simulated
-                </span>
+                Card payment
               </span>
               <span className="mt-1 block text-xs leading-5 text-muted">
-                Confirms instantly in this demo and marks the order as paid.
+                Confirms instantly and marks the order as paid.
               </span>
             </span>
           </label>
@@ -295,7 +292,7 @@ export function CheckoutForm({ defaultFullName, defaultEmail }: CheckoutFormProp
       <div className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="inline-flex items-center gap-2 text-xs text-muted">
           <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-          Your details are stored securely for this demonstration order.
+          Your details are stored securely.
         </p>
         <button
           type="submit"

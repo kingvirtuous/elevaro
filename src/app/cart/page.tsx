@@ -28,7 +28,7 @@ export default async function CartPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold tracking-[0.22em] text-champagne uppercase">
-                Shopping bag
+                Shopping cart
               </p>
               <h1 className="mt-3 text-4xl font-semibold tracking-tight text-charcoal sm:text-5xl">
                 Your cart

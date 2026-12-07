@@ -143,8 +143,8 @@ export default async function AccountPage() {
                   </h2>
                 </div>
                 <p className="mt-3 text-sm leading-7 text-muted">
-                  Your password is stored as a salted scrypt hash, and this browser holds an
-                  httpOnly session cookie. Sessions expire after 30 days.
+                  Your account is protected by a secure session. Always sign out when you&apos;re
+                  finished on a shared device.
                 </p>
                 <Link
                   href="/shop"

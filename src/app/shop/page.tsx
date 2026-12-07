@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Shop All Technology",
   description:
-    "Explore the complete ELEVARO demonstration catalogue of premium phones, laptops, audio, gaming, wearables, and home electronics.",
+    "Explore the complete ELEVARO catalogue of premium phones, laptops, audio, gaming, wearables, and home electronics.",
 };
 
 interface ShopPageProps {

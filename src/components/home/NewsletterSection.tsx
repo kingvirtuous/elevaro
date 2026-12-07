@@ -77,7 +77,7 @@ export function NewsletterSection() {
                     placeholder="Enter your email address"
                     className="h-12 w-full border border-border bg-white px-4 text-sm text-charcoal outline-none transition placeholder:text-muted focus:border-charcoal focus:ring-2 focus:ring-champagne/20"
                     aria-invalid={errors.email ? "true" : "false"}
-                    aria-describedby={errors.email ? "newsletter-email-error" : "newsletter-demo-note"}
+                    aria-describedby={errors.email ? "newsletter-email-error" : "newsletter-note"}
                     {...register("email")}
                   />
                 </div>
@@ -108,9 +108,8 @@ export function NewsletterSection() {
                 </p>
               ) : null}
 
-              <p id="newsletter-demo-note" className="mt-4 text-xs leading-6 text-muted">
-                Demonstration storefront. Subscriptions are stored in the ELEVARO demo database and
-                are not connected to a live email service.
+              <p id="newsletter-note" className="mt-4 text-xs leading-6 text-muted">
+                By subscribing, you agree to receive new arrivals and selected offers.
               </p>
             </form>
           </div>

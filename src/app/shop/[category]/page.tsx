@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
   return {
     title: category.name,
-    description: `${category.description} Explore ${category.name.toLowerCase()} in the ELEVARO demonstration catalogue.`,
+    description: `${category.description} Explore ${category.name.toLowerCase()} in the ELEVARO catalogue.`,
   };
 }
 

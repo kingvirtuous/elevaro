@@ -26,7 +26,7 @@ export function FeaturedProducts({
   const description =
     selectedCategory === "all"
       ? "Explore selected devices designed to make everyday experiences better."
-      : "Products matching your selected category from the ELEVARO demonstration catalogue.";
+      : "Products matching your selected category from the ELEVARO catalogue.";
 
   return (
     <section id="featured-products" className="bg-warm/40 py-20 sm:py-24">
@@ -52,7 +52,7 @@ export function FeaturedProducts({
 
         {filtered.length === 0 ? (
           <p className="mt-10 text-center text-sm text-muted">
-            No products are currently available in this demonstration category.
+            No products are currently available in this category.
           </p>
         ) : null}
       </Container>

@@ -69,9 +69,9 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="mt-2 flex items-center justify-between text-xs text-muted">
-          <span aria-label={`Demonstration rating ${product.rating} out of 5`}>
+          <span aria-label={`Rating ${product.rating} out of 5`}>
             ★ {product.rating.toFixed(1)}{" "}
-            <span className="text-muted/80">({product.reviewCount} demo reviews)</span>
+            <span className="text-muted/80">({product.reviewCount} reviews)</span>
           </span>
         </div>
 

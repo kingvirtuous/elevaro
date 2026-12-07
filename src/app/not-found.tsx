@@ -19,7 +19,7 @@ export default function NotFound() {
           </h1>
           <p className="mt-5 text-base leading-7 text-muted">
             The page you are looking for may have moved, or the product or category is not part of
-            the current ELEVARO demonstration catalogue.
+            the current ELEVARO catalogue.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link

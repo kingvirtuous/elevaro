@@ -12,12 +12,6 @@ interface AuthShellProps {
   children: ReactNode;
 }
 
-const assurances = [
-  "Embedded PostgreSQL storage with Drizzle ORM",
-  "Hashed passwords and server-side sessions",
-  "A storefront prepared for carts and orders",
-];
-
 export function AuthShell({
   eyebrow,
   title,
@@ -31,7 +25,7 @@ export function AuthShell({
     <section className="bg-[#fbfbfa] py-12 sm:py-16">
       <Container>
         <div className="mx-auto grid max-w-6xl overflow-hidden border border-border bg-white lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="hidden flex-col justify-between bg-charcoal p-10 text-white lg:flex">
+          <div className="hidden flex-col justify-center bg-charcoal p-10 text-white lg:flex">
             <div>
               <p className="text-sm font-semibold tracking-[0.28em] text-champagne uppercase">
                 ELEVARO
@@ -40,22 +34,9 @@ export function AuthShell({
                 Technology, elevated.
               </p>
               <p className="mt-4 text-sm leading-7 text-white/70">
-                A premium electronics storefront built in public, one production-minded phase at a
-                time.
+                Thoughtfully selected technology for everyday life.
               </p>
             </div>
-
-            <ul className="mt-12 space-y-4">
-              {assurances.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-6 text-white/80">
-                  <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-champagne"
-                    aria-hidden="true"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="p-6 sm:p-10 lg:p-12">
