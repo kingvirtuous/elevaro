@@ -10,6 +10,10 @@
 !.yarn/releases
 !.yarn/versions
 
+#ignore all md files
+*.md
+*.MD
+
 # testing
 /coverage
 
