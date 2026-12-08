@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { WelcomeModal } from "@/components/layout/WelcomeModal";
 import { StorefrontProvider } from "@/components/providers/StorefrontProvider";
 import { products } from "@/data/products";
 import { getSessionUser } from "@/lib/auth/session";
@@ -47,7 +47,7 @@ export default async function RootLayout({
           >
             Skip to main content
           </a>
-          <AnnouncementBar />
+          <WelcomeModal />
           <Header user={user} cartCount={cartCount} />
           <main id="main-content">{children}</main>
           <Footer />
