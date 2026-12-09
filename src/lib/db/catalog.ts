@@ -48,6 +48,7 @@ export function toProduct(row: typeof products.$inferSelect): Product {
     isFeatured: row.isFeatured,
     isNewArrival: row.isNewArrival,
     availability: row.availability as ProductAvailability,
+    stock: row.stock,
   };
 }
 

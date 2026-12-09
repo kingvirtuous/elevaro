@@ -23,6 +23,7 @@ function toAuthUser(row: typeof users.$inferSelect): AuthUser {
     name: row.name,
     email: row.email,
     role: row.role,
+    emailVerifiedAt: row.emailVerifiedAt,
     createdAt: row.createdAt,
   };
 }

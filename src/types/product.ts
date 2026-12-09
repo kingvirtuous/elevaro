@@ -34,6 +34,8 @@ export interface Product {
   isFeatured: boolean;
   isNewArrival: boolean;
   availability: ProductAvailability;
+  /** Units currently held in the store's inventory. */
+  stock?: number;
 }
 
 export interface Category {

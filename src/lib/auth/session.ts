@@ -55,6 +55,7 @@ export async function getSessionUser(): Promise<AuthUser | null> {
       name: users.name,
       email: users.email,
       role: users.role,
+      emailVerifiedAt: users.emailVerifiedAt,
       createdAt: users.createdAt,
     })
     .from(sessions)

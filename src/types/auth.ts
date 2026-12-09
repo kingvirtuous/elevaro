@@ -5,5 +5,6 @@ export interface AuthUser {
   name: string;
   email: string;
   role: UserRole;
+  emailVerifiedAt: Date | null;
   createdAt: Date;
 }

@@ -15,6 +15,13 @@
       "when": 1796476558387,
       "tag": "0001_mysterious_arclight",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796834832667,
+      "tag": "0002_goofy_sunspot",
+      "breakpoints": true
     }
   ]
 }

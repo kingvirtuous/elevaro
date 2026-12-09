@@ -51,6 +51,7 @@ async function seedProductRows(db: Database): Promise<void> {
         isFeatured: product.isFeatured,
         isNewArrival: product.isNewArrival,
         availability: product.availability,
+        stock: product.stock ?? 20,
       })),
     )
     .onConflictDoNothing();

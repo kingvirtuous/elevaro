@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import { asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { cartItems, orderItems, orders } from "@/db/schema";
+import { cartItems, orderItems, orders, products } from "@/db/schema";
 import type {
   CartSummary,
   CheckoutCustomer,
@@ -77,6 +77,14 @@ export interface CreateOrderInput {
   userId?: string | null;
 }
 
+/** Raised when a purchase or status change cannot be satisfied by stock. */
+export class OrderConflictError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "OrderConflictError";
+  }
+}
+
 export async function createOrderFromCart(
   input: CreateOrderInput,
 ): Promise<OrderSummary> {
@@ -132,6 +140,28 @@ export async function createOrderFromCart(
         quantity: item.quantity,
       })),
     );
+
+    for (const item of input.cart.items) {
+      const [updated] = await tx
+        .update(products)
+        .set({
+          stock: sql`${products.stock} - ${item.quantity}`,
+          updatedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(products.id, item.productId),
+            gte(products.stock, item.quantity),
+          ),
+        )
+        .returning({ id: products.id });
+
+      if (!updated) {
+        throw new OrderConflictError(
+          `${item.product.name} no longer has enough stock for the requested quantity.`,
+        );
+      }
+    }
 
     await tx.delete(cartItems).where(eq(cartItems.cartId, cartId));
   });
@@ -213,4 +243,103 @@ export function canViewOrder(order: OrderSummary, userId: string | null): boolea
 
   // Guest orders are accessible through their unguessable order number.
   return true;
+}
+
+export interface OrderMutationResult {
+  ok: boolean;
+  message?: string;
+}
+
+/**
+ * Moves an order through its fulfilment lifecycle. Cancelling returns reserved
+ * units to stock; reopening a cancelled order reserves them again and fails if
+ * the catalogue no longer has enough inventory.
+ */
+export async function updateOrderStatusForAdmin(
+  orderNumber: string,
+  status: OrderStatus,
+): Promise<OrderMutationResult> {
+  const db = await getDb();
+  const [order] = await db
+    .select({ id: orders.id, status: orders.status })
+    .from(orders)
+    .where(eq(orders.orderNumber, orderNumber))
+    .limit(1);
+
+  if (!order) return { ok: false, message: "Order not found." };
+  if (order.status === status) return { ok: true };
+
+  const items = await db
+    .select({
+      productId: orderItems.productId,
+      name: orderItems.name,
+      quantity: orderItems.quantity,
+    })
+    .from(orderItems)
+    .where(eq(orderItems.orderId, order.id));
+
+  try {
+    await db.transaction(async (tx) => {
+      if (status === "cancelled" && order.status !== "cancelled") {
+        for (const item of items) {
+          await tx
+            .update(products)
+            .set({
+              stock: sql`${products.stock} + ${item.quantity}`,
+              updatedAt: new Date(),
+            })
+            .where(eq(products.id, item.productId));
+        }
+      } else if (order.status === "cancelled" && status !== "cancelled") {
+        for (const item of items) {
+          const [updated] = await tx
+            .update(products)
+            .set({
+              stock: sql`${products.stock} - ${item.quantity}`,
+              updatedAt: new Date(),
+            })
+            .where(
+              and(
+                eq(products.id, item.productId),
+                gte(products.stock, item.quantity),
+              ),
+            )
+            .returning({ id: products.id });
+
+          if (!updated) {
+            throw new OrderConflictError(
+              `Not enough stock to reopen this order for ${item.name}.`,
+            );
+          }
+        }
+      }
+
+      await tx
+        .update(orders)
+        .set({ status, updatedAt: new Date() })
+        .where(eq(orders.id, order.id));
+    });
+
+    return { ok: true };
+  } catch (error) {
+    if (error instanceof OrderConflictError) {
+      return { ok: false, message: error.message };
+    }
+
+    throw error;
+  }
+}
+
+export async function updateOrderPaymentStatusForAdmin(
+  orderNumber: string,
+  paymentStatus: PaymentStatus,
+): Promise<boolean> {
+  const db = await getDb();
+  const [row] = await db
+    .update(orders)
+    .set({ paymentStatus, updatedAt: new Date() })
+    .where(eq(orders.orderNumber, orderNumber))
+    .returning({ id: orders.id });
+
+  return Boolean(row);
 }
