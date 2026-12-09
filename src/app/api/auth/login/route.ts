@@ -4,10 +4,25 @@ import { authenticateUser } from "@/lib/auth/service";
 import { createSession } from "@/lib/auth/session";
 import { loginSchema } from "@/lib/auth/validation";
 import { mergeCartForUser } from "@/lib/commerce/cart";
+import {
+  checkRateLimit,
+  rateLimits,
+  requestIp,
+  retryAfterMessage,
+} from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  const limit = checkRateLimit(`login:${requestIp(request)}`, rateLimits.login);
+
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: retryAfterMessage(limit) },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
+  }
+
   let body: unknown;
 
   try {

@@ -6,8 +6,14 @@ import { collectFieldErrors } from "@/lib/auth/action-state";
 import { getSessionUser } from "@/lib/auth/session";
 import type { CheckoutActionState } from "@/lib/commerce/action-state";
 import { getCartSummary } from "@/lib/commerce/cart";
-import { createOrderFromCart } from "@/lib/commerce/orders";
+import { createOrderFromCart, OrderConflictError } from "@/lib/commerce/orders";
 import { checkoutSchema } from "@/lib/commerce/validation";
+import {
+  actionIp,
+  checkRateLimit,
+  rateLimits,
+  retryAfterMessage,
+} from "@/lib/rate-limit";
 
 function readValue(formData: FormData, key: string): string {
   const value = formData.get(key);
@@ -18,6 +24,15 @@ export async function placeOrderAction(
   _previousState: CheckoutActionState,
   formData: FormData,
 ): Promise<CheckoutActionState> {
+  const limit = checkRateLimit(`checkout:${await actionIp()}`, rateLimits.checkout);
+
+  if (!limit.allowed) {
+    return {
+      status: "error",
+      message: retryAfterMessage(limit),
+    };
+  }
+
   const values = {
     fullName: readValue(formData, "fullName"),
     email: readValue(formData, "email"),
@@ -68,6 +83,14 @@ export async function placeOrderAction(
 
     orderNumber = order.orderNumber;
   } catch (error) {
+    if (error instanceof OrderConflictError) {
+      return {
+        status: "error",
+        message: error.message,
+        values: parsed.data,
+      };
+    }
+
     console.error("placeOrderAction failed", error);
 
     return {

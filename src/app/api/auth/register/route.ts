@@ -1,13 +1,29 @@
 import { NextResponse } from "next/server";
 import { collectFieldErrors } from "@/lib/auth/action-state";
+import { sendVerificationEmail } from "@/lib/auth/email-verification";
 import { AuthError, registerUser } from "@/lib/auth/service";
 import { createSession } from "@/lib/auth/session";
 import { registerSchema } from "@/lib/auth/validation";
 import { mergeCartForUser } from "@/lib/commerce/cart";
+import {
+  checkRateLimit,
+  rateLimits,
+  requestIp,
+  retryAfterMessage,
+} from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  const limit = checkRateLimit(`register:${requestIp(request)}`, rateLimits.register);
+
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: retryAfterMessage(limit) },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
+  }
+
   let body: unknown;
 
   try {
@@ -32,6 +48,12 @@ export async function POST(request: Request) {
     const user = await registerUser(parsed.data);
     await createSession(user.id);
     await mergeCartForUser(user.id);
+
+    try {
+      await sendVerificationEmail(user);
+    } catch (error) {
+      console.error("Verification email failed", error);
+    }
 
     return NextResponse.json({ user }, { status: 201 });
   } catch (error) {
