@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 interface LoginPageProps {
-  searchParams: Promise<{ next?: string | string[] }>;
+  searchParams: Promise<{ next?: string | string[]; reset?: string | string[] }>;
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
@@ -26,6 +26,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     nextValue && nextValue.startsWith("/") && !nextValue.startsWith("//")
       ? nextValue
       : undefined;
+  const resetValue = Array.isArray(params.reset) ? params.reset[0] : params.reset;
+  const justReset = resetValue === "1";
 
   return (
     <AuthShell
@@ -36,6 +38,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       alternateHref="/register"
       alternateLabel="Create an account"
     >
+      {justReset ? (
+        <p className="mb-5 border border-success/30 bg-success/5 px-3 py-2 text-sm text-success">
+          Your password has been updated. Sign in with your new password.
+        </p>
+      ) : null}
       <AuthForm mode="login" next={next} />
     </AuthShell>
   );

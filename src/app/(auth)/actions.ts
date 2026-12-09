@@ -234,10 +234,7 @@ export async function resetPasswordAction(
   redirect("/login?reset=1");
 }
 
-export async function resendVerificationAction(
-  _previousState: VerificationState,
-  _formData: FormData,
-): Promise<VerificationState> {
+export async function resendVerificationAction(): Promise<VerificationState> {
   const user = await getSessionUser();
 
   if (!user) {

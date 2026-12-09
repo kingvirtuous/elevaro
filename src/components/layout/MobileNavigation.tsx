@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingCart, UserRound, X } from "lucide-react";
+import { LayoutDashboard, ShoppingCart, UserRound, X } from "lucide-react";
 import { navItems } from "@/data/site";
 import type { AuthUser } from "@/types/auth";
 import { Logo } from "./Logo";
@@ -109,6 +109,16 @@ export function MobileNavigation({ open, onClose, user, cartCount }: MobileNavig
             <UserRound className="h-4 w-4" aria-hidden="true" />
             {user ? `My account (${user.name.split(" ")[0]})` : accountLabel}
           </Link>
+          {user?.role === "admin" ? (
+            <Link
+              href="/admin"
+              onClick={onClose}
+              className="flex items-center gap-2 border-b border-border py-4 text-base font-medium text-charcoal transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+              Admin console
+            </Link>
+          ) : null}
         </nav>
         <p className="mt-10 text-sm leading-6 text-muted">
           Premium electronics, thoughtfully curated for how you live, work, and play.

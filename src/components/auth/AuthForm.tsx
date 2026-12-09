@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { loginAction, registerAction } from "@/app/(auth)/actions";
 import { Button } from "@/components/ui/Button";
@@ -71,9 +72,19 @@ export function AuthForm({ mode, next }: AuthFormProps) {
       </div>
 
       <div>
-        <label htmlFor="password" className={labelClass}>
-          Password
-        </label>
+        <div className="flex items-center justify-between gap-3">
+          <label htmlFor="password" className={labelClass}>
+            Password
+          </label>
+          {isRegister ? null : (
+            <Link
+              href="/forgot-password"
+              className="text-xs font-medium text-charcoal underline decoration-border underline-offset-4 transition hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              Forgot password?
+            </Link>
+          )}
+        </div>
         <input
           id="password"
           name="password"

@@ -26,6 +26,7 @@ import type {
 } from "@/types/admin";
 import type { OrderStatus, PaymentMethod, PaymentStatus } from "@/types/commerce";
 import type { UserRole } from "@/types/auth";
+import type { ProductAvailability } from "@/types/product";
 
 const DEFAULT_PER_PAGE = 20;
 
@@ -231,7 +232,7 @@ export async function listAdminCustomers(
 export interface AdminProductFilters {
   query?: string;
   category?: string;
-  availability?: string;
+  availability?: ProductAvailability | "all";
 }
 
 export async function listAdminProducts(

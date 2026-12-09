@@ -26,7 +26,7 @@ export function Header({ user, cartCount }: HeaderProps) {
       <header className="sticky top-0 z-50 border-b border-border/80 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
         <Container className="flex h-[72px] items-center justify-between gap-4 sm:h-20">
           <Logo />
-          <DesktopNavigation />
+          <DesktopNavigation isAdmin={user?.role === "admin"} />
           <div className="flex items-center gap-1 sm:gap-2">
             <Link
               href={accountHref}

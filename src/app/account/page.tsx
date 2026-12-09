@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { LogOut, ShieldCheck, ShoppingCart, UserRound } from "lucide-react";
+import {
+  CheckCircle2,
+  LayoutDashboard,
+  LogOut,
+  MailWarning,
+  ShieldCheck,
+  ShoppingCart,
+  UserRound,
+} from "lucide-react";
 import { logoutAction } from "@/app/(auth)/actions";
+import { VerifyEmailResend } from "@/components/auth/VerifyEmailResend";
 import { OrderHistoryList } from "@/components/orders/OrderHistoryList";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -76,9 +85,31 @@ export default async function AccountPage() {
               <p className="mt-4 inline-flex border border-border bg-warm px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] text-charcoal uppercase">
                 {user.role === "admin" ? "Administrator" : "Customer account"}
               </p>
+              <p className="mt-4 inline-flex items-center gap-1.5 border border-border bg-warm px-2.5 py-1 text-[11px] font-semibold tracking-[0.08em] uppercase">
+                {user.emailVerifiedAt ? (
+                  <>
+                    <CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                    <span className="text-success">Email verified</span>
+                  </>
+                ) : (
+                  <>
+                    <MailWarning className="h-3.5 w-3.5 text-warning" aria-hidden="true" />
+                    <span className="text-warning">Email unverified</span>
+                  </>
+                )}
+              </p>
               <p className="mt-5 text-xs leading-6 text-muted">
                 Member since {dateFormatter.format(user.createdAt)}
               </p>
+              {user.role === "admin" ? (
+                <Link
+                  href="/admin"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 border border-charcoal px-3 py-2 text-xs font-semibold tracking-[0.1em] text-charcoal uppercase transition hover:bg-charcoal hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                >
+                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                  Admin console
+                </Link>
+              ) : null}
             </aside>
 
             <div className="space-y-6">
@@ -96,7 +127,20 @@ export default async function AccountPage() {
                   </div>
                   <div className="border-b border-border py-4">
                     <dt className="text-xs tracking-[0.1em] text-muted uppercase">Email</dt>
-                    <dd className="mt-1 text-sm font-medium text-charcoal">{user.email}</dd>
+                    <dd className="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium text-charcoal">
+                      {user.email}
+                      {user.emailVerifiedAt ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
+                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          Verified
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-warning">
+                          <MailWarning className="h-3.5 w-3.5" aria-hidden="true" />
+                          Unverified
+                        </span>
+                      )}
+                    </dd>
                   </div>
                   <div className="border-b border-border py-4">
                     <dt className="text-xs tracking-[0.1em] text-muted uppercase">Account type</dt>
@@ -133,6 +177,29 @@ export default async function AccountPage() {
                 <div className="mt-5">
                   <OrderHistoryList orders={recentOrders} />
                 </div>
+              </div>
+
+              <div className="border border-border bg-warm/40 p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="h-5 w-5 text-champagne" aria-hidden="true" />
+                  <h2 className="text-lg font-semibold tracking-tight text-charcoal">
+                    Email verification
+                  </h2>
+                </div>
+                {user.emailVerifiedAt ? (
+                  <p className="mt-3 text-sm leading-7 text-muted">
+                    Your email address is verified. We&apos;ll use it for order updates, receipts, and
+                    account security notices.
+                  </p>
+                ) : (
+                  <>
+                    <p className="mt-3 text-sm leading-7 text-muted">
+                      Verify your email address to secure your account and make sure you receive
+                      order updates and receipts.
+                    </p>
+                    <VerifyEmailResend />
+                  </>
+                )}
               </div>
 
               <div className="border border-border bg-warm/40 p-6 sm:p-8">

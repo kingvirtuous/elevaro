@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LayoutDashboard } from "lucide-react";
 import { navItems } from "@/data/site";
+
+interface DesktopNavigationProps {
+  isAdmin?: boolean;
+}
 
 function isNavItemActive(href: string, pathname: string): boolean {
   if (href.includes("?") || href.includes("#")) return false;
@@ -13,8 +18,9 @@ function isNavItemActive(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function DesktopNavigation() {
+export function DesktopNavigation({ isAdmin = false }: DesktopNavigationProps) {
   const pathname = usePathname();
+  const adminActive = pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
     <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
@@ -34,6 +40,19 @@ export function DesktopNavigation() {
           </Link>
         );
       })}
+
+      {isAdmin ? (
+        <Link
+          href="/admin"
+          aria-current={adminActive ? "page" : undefined}
+          className={`inline-flex items-center gap-1.5 border-l border-border pl-8 text-sm font-medium transition-colors hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 ${
+            adminActive ? "text-charcoal" : "text-muted"
+          }`}
+        >
+          <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+          Admin
+        </Link>
+      ) : null}
     </nav>
   );
 }
