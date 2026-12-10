@@ -236,14 +236,14 @@ export function ProductForm({ categories, product = null }: ProductFormProps) {
 
         <div>
           <label htmlFor="image" className={labelClass}>
-            Image path
+            Image path or URL
           </label>
           <input
             id="image"
             name="image"
             type="text"
             defaultValue={values.image}
-            placeholder="/images/products/example.jpg"
+            placeholder="/images/products/example.jpg or https://..."
             aria-invalid={fieldErrors.image ? "true" : "false"}
             aria-describedby={fieldErrors.image ? "image-error" : undefined}
             className={fieldClass}
@@ -285,8 +285,8 @@ export function ProductForm({ categories, product = null }: ProductFormProps) {
             />
           </div>
           <p className="text-xs leading-5 text-muted">
-            Image preview. Use a path from the public folder, such as
-            /images/products/example.jpg.
+            Image preview. Use a local public path (like /images/products/example.jpg) or a
+            full https:// image URL.
           </p>
         </div>
       ) : null}

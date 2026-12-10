@@ -30,11 +30,15 @@ export const adminProductSchema = z.object({
   image: z
     .string()
     .trim()
-    .min(1, "Add an image path.")
-    .max(500, "Image path is too long.")
-    .refine((value) => value.startsWith("/"), {
-      message: "Use a local image path beginning with / (for example /images/products/...).",
-    }),
+    .min(1, "Add an image path or URL.")
+    .max(500, "Image value is too long.")
+    .refine(
+      (value) => value.startsWith("/") || /^https:\/\//i.test(value),
+      {
+        message:
+          "Use a local path (for example /images/products/item.jpg) or an https:// image URL.",
+      },
+    ),
   stock: z.coerce
     .number()
     .int("Stock must be a whole number.")
