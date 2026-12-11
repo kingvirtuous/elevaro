@@ -372,3 +372,16 @@ export async function updateUserRole(userId: string, role: UserRole): Promise<bo
 
   return Boolean(row);
 }
+
+export async function getAdminUserRole(
+  userId: string,
+): Promise<{ id: string; email: string; role: UserRole } | null> {
+  const db = await getDb();
+  const [row] = await db
+    .select({ id: users.id, email: users.email, role: users.role })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+
+  return row ? { ...row, role: row.role as UserRole } : null;
+}

@@ -4,10 +4,13 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { collectFieldErrors } from "@/lib/auth/action-state";
 import { requireAdminAction } from "@/lib/auth/admin";
+import { isAdminEmail, isProtectedAdminEmail } from "@/lib/auth/admin-access";
 import type { ProductFormState, OrderActionState } from "@/lib/admin/action-state";
 import { adminProductSchema } from "@/lib/admin/validation";
 import {
+  countAdminUsersByRole,
   createAdminProduct,
+  getAdminUserRole,
   listAdminCategories,
   updateAdminProduct,
   updateUserRole,
@@ -191,6 +194,38 @@ export async function updateCustomerRoleAction(
 
   if (userId === admin.id && role !== "admin") {
     return { status: "error", message: "You cannot remove your own admin access." };
+  }
+
+  const target = await getAdminUserRole(userId);
+
+  if (!target) {
+    return { status: "error", message: "Customer not found." };
+  }
+
+  if (isProtectedAdminEmail(target.email)) {
+    return {
+      status: "error",
+      message: "The owner account is protected and cannot be demoted.",
+    };
+  }
+
+  if (role === "customer" && isAdminEmail(target.email)) {
+    return {
+      status: "error",
+      message:
+        "This account is managed by the ADMIN_EMAILS allowlist and stays an administrator.",
+    };
+  }
+
+  if (role === "customer" && target.role === "admin") {
+    const adminCount = await countAdminUsersByRole("admin");
+
+    if (adminCount <= 1) {
+      return {
+        status: "error",
+        message: "At least one administrator is required.",
+      };
+    }
   }
 
   const updated = await updateUserRole(userId, role);

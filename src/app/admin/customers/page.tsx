@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CheckCircle2, MailWarning, Search } from "lucide-react";
 import { CustomerRoleControl } from "@/components/admin/CustomerRoleControl";
 import { Button } from "@/components/ui/Button";
+import { isAdminEmail, isProtectedAdminEmail } from "@/lib/auth/admin-access";
 import { getSessionUser } from "@/lib/auth/session";
 import { listAdminCustomers } from "@/lib/db/admin";
 import { formatNgn } from "@/lib/format";
@@ -30,6 +31,18 @@ function buildQuery(q: string, page: number): string {
 
   const queryString = params.toString();
   return queryString ? `/admin/customers?${queryString}` : "/admin/customers";
+}
+
+function roleLock(
+  email: string,
+  id: string,
+  currentUserId: string | undefined,
+): { locked: boolean; label?: string } {
+  if (isProtectedAdminEmail(email)) return { locked: true, label: "Owner" };
+  if (id === currentUserId) return { locked: true, label: "You" };
+  if (isAdminEmail(email)) return { locked: true, label: "Managed" };
+
+  return { locked: false };
 }
 
 export default async function AdminCustomersPage({ searchParams }: AdminCustomersPageProps) {
@@ -100,39 +113,47 @@ export default async function AdminCustomersPage({ searchParams }: AdminCustomer
                 </td>
               </tr>
             ) : (
-              customers.items.map((customer) => (
-                <tr key={customer.id} className="align-middle">
-                  <td className="px-4 py-3">
-                    <p className="font-medium text-charcoal">{customer.name}</p>
-                    <p className="text-xs text-muted">{customer.email}</p>
-                  </td>
-                  <td className="px-4 py-3">
-                    {customer.emailVerifiedAt ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        Verified
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-warning">
-                        <MailWarning className="h-3.5 w-3.5" aria-hidden="true" />
-                        Unverified
-                      </span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-muted">{customer.orderCount}</td>
-                  <td className="px-4 py-3 font-medium text-charcoal">
-                    {formatNgn(customer.totalSpent)}
-                  </td>
-                  <td className="px-4 py-3 text-muted">{dateFormatter.format(customer.createdAt)}</td>
-                  <td className="px-4 py-3">
-                    <CustomerRoleControl
-                      userId={customer.id}
-                      role={customer.role}
-                      isSelf={customer.id === currentUser?.id}
-                    />
-                  </td>
-                </tr>
-              ))
+              customers.items.map((customer) => {
+                const lock = roleLock(customer.email, customer.id, currentUser?.id);
+
+                return (
+                  <tr key={customer.id} className="align-middle">
+                    <td className="px-4 py-3">
+                      <p className="font-medium text-charcoal">{customer.name}</p>
+                      <p className="text-xs text-muted">{customer.email}</p>
+                    </td>
+                    <td className="px-4 py-3">
+                      {customer.emailVerifiedAt ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
+                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          Verified
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-warning">
+                          <MailWarning className="h-3.5 w-3.5" aria-hidden="true" />
+                          Unverified
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-muted">{customer.orderCount}</td>
+                    <td className="px-4 py-3 font-medium text-charcoal">
+                      {formatNgn(customer.totalSpent)}
+                    </td>
+                    <td className="px-4 py-3 text-muted">
+                      {dateFormatter.format(customer.createdAt)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <CustomerRoleControl
+                        userId={customer.id}
+                        role={isAdminEmail(customer.email) ? "admin" : customer.role}
+                        isSelf={customer.id === currentUser?.id}
+                        locked={lock.locked}
+                        lockLabel={lock.label}
+                      />
+                    </td>
+                  </tr>
+                );
+              })
             )}
           </tbody>
         </table>

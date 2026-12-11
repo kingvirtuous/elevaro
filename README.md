@@ -1,6 +1,6 @@
 # ELEVARO — Technology, Elevated.
 
-ELEVARO is a premium electronics e-commerce web app for a Nigerian electronics retailer. It combines a polished storefront with a real embedded PostgreSQL data layer, Drizzle ORM, JSON APIs, account authentication, cart and checkout flows, order history, and an admin console.
+ELEVARO is a premium electronics e-commerce web app for a Nigerian electronics retailer. It combines a polished storefront with a real PostgreSQL data layer, Drizzle ORM, JSON APIs, account authentication, cart and checkout flows, order history, and an admin console.
 
 ## What the app includes
 
@@ -18,7 +18,7 @@ ELEVARO is a premium electronics e-commerce web app for a Nigerian electronics r
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4
 - **UI/Forms**: Lucide React, React Hook Form, Zod
-- **Database**: PostgreSQL via PGlite (embedded)
+- **Database**: PostgreSQL (embedded PGlite locally; hosted Postgres in production)
 - **ORM**: Drizzle ORM + drizzle-kit
 - **Auth**: scrypt password hashing and database-backed sessions
 - **Email**: Resend (optional; console fallback in development)
@@ -51,12 +51,18 @@ Optionally copy `.env.example` to `.env.local` to configure the database directo
 
 ```env
 PGLITE_DATA_DIR=./.data/elevaro
+DATABASE_URL=
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ADMIN_EMAILS=
+ADMIN_OWNER_EMAIL=
 RESEND_API_KEY=
 EMAIL_FROM="ELEVARO <no-reply@your-domain.com>"
 ```
 
+- `DATABASE_URL` switches the app from the embedded PGlite database to a hosted PostgreSQL database. Leave it empty for local development.
 - `NEXT_PUBLIC_SITE_URL` is used for secure cookies in HTTPS environments and for verification/reset links.
+- `ADMIN_EMAILS` is a comma-separated allowlist of emails that are always administrators.
+- `ADMIN_OWNER_EMAIL` is the primary administrator. It is always an admin and cannot be demoted from the console.
 - If `RESEND_API_KEY` is not set, verification and password-reset links are logged to the server console (and shown as dev links in local flows).
 
 ## Database commands
@@ -71,14 +77,66 @@ npm run db:studio                # Inspect the database with Drizzle Studio
 
 ## Admin access
 
-1. Register or sign in with a normal account.
-2. Promote the account to admin:
-   ```bash
-   npm run db:admin -- you@email.com
-   ```
-3. Sign in and open `/admin` (or use the Admin link shown to admin users).
+### Option 1 — environment allowlist (recommended)
 
-Only signed-in admin users can access admin pages and admin actions. Signed-in non-admin users receive a 404 for admin routes.
+Set the owner and any additional admins in `.env.local` (or in your Vercel project settings):
+
+```env
+ADMIN_OWNER_EMAIL=you@example.com
+ADMIN_EMAILS=you@example.com,teammate@example.com
+```
+
+Restart the app, then register or sign in with one of those emails. The account is promoted automatically — no command needed. Accounts stay administrators for as long as their email is in the allowlist, even if their stored role is changed.
+
+### Option 2 — promotion script
+
+```bash
+npm run db:admin -- you@email.com
+```
+
+Register the account first, then run the command and sign in.
+
+The `ADMIN_OWNER_EMAIL` account can never be demoted from the admin console, and accounts managed by `ADMIN_EMAILS` are locked to the admin role. The console also refuses to remove the last remaining administrator. Only signed-in admin users can access admin pages and admin actions; signed-in non-admin users receive a 404 for admin routes.
+
+## Deploying to Vercel
+
+The embedded PGlite database writes to the local filesystem, which is not persistent on Vercel. Deploy with a hosted PostgreSQL database instead (Neon, Supabase, or any Postgres provider).
+
+1. **Create the database.** Create a project and copy its pooled PostgreSQL connection string (Neon's pooled URL contains `-pooler`).
+
+2. **Apply migrations and seed** from your machine, pointing at the hosted database:
+
+   ```bash
+   # PowerShell
+   $env:DATABASE_URL="postgresql://..."; npm run db:setup
+   ```
+
+   ```bash
+   # macOS/Linux
+   DATABASE_URL="postgresql://..." npm run db:setup
+   ```
+
+3. **Deploy the app.** Push the repository to GitHub and import it into Vercel. The Next.js build settings are detected automatically.
+
+4. **Set environment variables** in the Vercel project:
+
+   ```env
+   DATABASE_URL=postgresql://...
+   NEXT_PUBLIC_SITE_URL=https://your-domain.com
+   ADMIN_OWNER_EMAIL=you@example.com
+   ADMIN_EMAILS=you@example.com
+   RESEND_API_KEY=...
+   EMAIL_FROM="ELEVARO <no-reply@your-domain.com>"
+   ```
+
+5. **Sign in.** Register or sign in with `ADMIN_OWNER_EMAIL`, then open `/admin`.
+
+Notes:
+
+- `NEXT_PUBLIC_SITE_URL` must be the real `https://` origin so session cookies are secure and verification/reset links work.
+- Set `RESEND_API_KEY` in production; otherwise verification and password-reset emails are only logged to the server console.
+- Do not run `npm run db:setup` as part of the Vercel build. Run it once before deploying, and run it again whenever you add migrations.
+- Rate limiting is stored in memory, so each serverless instance has its own counter. Use a shared store such as Upstash Redis if you need strict global limits.
 
 ## Routes
 
@@ -120,8 +178,8 @@ public/images/  # Local product/category/editorial images
 - Product prices, ratings, review counts, and availability are demonstration data.
 - Payments are simulated; no real card details are collected or charged.
 - Product images can use local paths (`/images/products/...`) or `https://` image URLs.
-- PGlite stores local data in `.data/` (git-ignored). Catalogue data is seeded from `src/data`.
-- Rate limiting is in-memory and intended for single-instance use.
+- PGlite stores local data in `.data/` (git-ignored); hosted deployments use `DATABASE_URL`. Catalogue data is seeded from `src/data`.
+- Rate limiting is in-memory and intended for single-instance use. Use a shared store for multi-instance production deployments.
 
 ## Scripts
 

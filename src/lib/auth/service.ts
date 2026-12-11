@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { users } from "@/db/schema";
 import type { AuthUser } from "@/types/auth";
+import { isAdminEmail, resolveRoleForEmail } from "./admin-access";
 import { hashPassword, verifyPassword } from "./password";
 
 export type AuthErrorCode = "EMAIL_TAKEN" | "INVALID_CREDENTIALS";
@@ -69,7 +70,7 @@ export async function registerUser(input: RegisterInput): Promise<AuthUser> {
         name: input.name.trim(),
         email,
         passwordHash,
-        role: "customer",
+        role: resolveRoleForEmail(email),
       })
       .returning();
 
@@ -96,5 +97,19 @@ export async function authenticateUser(
 
   const valid = await verifyPassword(password, row.passwordHash);
 
-  return valid ? toAuthUser(row) : null;
+  if (!valid) return null;
+
+  // Accounts listed in ADMIN_EMAILS (or the protected owner) are promoted on
+  // sign-in, so existing accounts become admins without a CLI command.
+  if (isAdminEmail(row.email) && row.role !== "admin") {
+    const [promoted] = await db
+      .update(users)
+      .set({ role: "admin" })
+      .where(eq(users.id, row.id))
+      .returning();
+
+    return promoted ? toAuthUser(promoted) : { ...toAuthUser(row), role: "admin" };
+  }
+
+  return toAuthUser(row);
 }

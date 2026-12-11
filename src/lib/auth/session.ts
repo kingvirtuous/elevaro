@@ -4,6 +4,7 @@ import { and, eq, gt, lt } from "drizzle-orm";
 import { getDb } from "@/db";
 import { sessions, users } from "@/db/schema";
 import type { AuthUser } from "@/types/auth";
+import { isAdminEmail } from "./admin-access";
 
 const SESSION_COOKIE = "elevaro_session";
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24 * 30;
@@ -63,7 +64,16 @@ export async function getSessionUser(): Promise<AuthUser | null> {
     .where(and(eq(sessions.id, hashToken(token)), gt(sessions.expiresAt, new Date())))
     .limit(1);
 
-  return rows[0] ?? null;
+  const row = rows[0];
+
+  if (!row) return null;
+
+  // Environment-managed admins keep their access even if their stored role is
+  // stale or was changed directly in the database.
+  return {
+    ...row,
+    role: isAdminEmail(row.email) ? "admin" : row.role,
+  };
 }
 
 export async function destroySession(): Promise<void> {
