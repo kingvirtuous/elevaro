@@ -1,60 +1,34 @@
 # ELEVARO — Technology, Elevated.
 
-ELEVARO is a premium electronics e-commerce storefront built as a phased portfolio project. It pairs a polished, responsive storefront with a real PostgreSQL data layer, Drizzle ORM, JSON APIs, and credential authentication for a Nigerian electronics retailer.
+ELEVARO is a premium electronics e-commerce web app for a Nigerian electronics retailer. It combines a polished storefront with a real embedded PostgreSQL data layer, Drizzle ORM, JSON APIs, account authentication, cart and checkout flows, order history, and an admin console.
 
-## Current Scope — Phase 5
+## What the app includes
 
-Phases 1–5 deliver the brand foundation, landing page, navigable storefront, a real backend, a complete simulated commerce flow, and production-ready operations tooling.
+- **Storefront**: responsive homepage, full catalogue (`/shop`), category pages (`/shop/[category]`), and product detail pages (`/products/[slug]`).
+- **Product discovery**: URL-backed search, brand, availability, and sort filters; global search dialog; quick-view product modal.
+- **Shopping flow**: persistent carts, quantity controls, server-calculated totals, free-shipping progress, and checkout with delivery details.
+- **Orders**: simulated payments (card marked paid, pay-on-delivery marked pending), order confirmation pages, and customer order history.
+- **Accounts**: registration, sign-in, protected account pages, email verification, and password reset.
+- **Admin console**: dashboard, order fulfilment and payment updates, product/inventory management, and customer role management.
+- **Platform**: embedded PostgreSQL (PGlite), Drizzle migrations/seeding, API routes, rate limiting, security headers, and NGN currency formatting.
 
-Included:
-- Next.js App Router + TypeScript + Tailwind CSS foundation
-- ELEVARO brand design system (light theme)
-- Responsive premium homepage
-- Full shop catalogue at `/shop`
-- Six category catalogues at `/shop/[category]`
-- Product detail pages at `/products/[slug]`
-- URL-backed search, brand, availability, and sort filtering
-- Global search and quick view via a shared storefront provider
-- Embedded PostgreSQL with Drizzle ORM schema, migrations, and seeding
-- Database-backed catalogue queries for shop, category, and product routes
-- REST API for products, categories, authentication, newsletter, and health
-- Account registration, sign-in, sessions, and a protected `/account` page
-- Persisted newsletter subscriptions
-- Database-backed carts with guest and account cart merging
-- Cart page with quantity controls and server-calculated totals
-- Checkout with validated delivery details and simulated payment
-- Persisted orders, order confirmation pages, and customer order history
-- Cart counts in the desktop header and mobile navigation
-- Admin console for sales, orders, inventory, and customer management
-- Inventory-aware checkout with stock reservation and oversell protection
-- Order fulfilment tooling with stock-safe cancellation and reopening
-- Email verification and password reset with single-use hashed tokens
-- In-memory rate limiting for auth, newsletter, and checkout endpoints
-- Security headers and the `X-Powered-By` header disabled
-- Route-specific SEO metadata, custom 404 page, and accessibility fundamentals
-
-Not included (future phases):
-- Real payment gateway integration and an AI shopping assistant
-- A distributed rate-limit store and full Content Security Policy
-
-## Tech Stack
+## Tech stack
 
 - **Framework**: Next.js 16 (App Router, Server Actions)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4
-- **Icons**: Lucide React
-- **Forms/Validation**: React Hook Form + Zod
-- **Database**: PostgreSQL via PGlite (embedded, WebAssembly)
+- **UI/Forms**: Lucide React, React Hook Form, Zod
+- **Database**: PostgreSQL via PGlite (embedded)
 - **ORM**: Drizzle ORM + drizzle-kit
-- **Auth**: scrypt password hashing + database-backed sessions
-- **Email**: Resend (optional) with console fallback in development
+- **Auth**: scrypt password hashing and database-backed sessions
+- **Email**: Resend (optional; console fallback in development)
 - **Linting**: ESLint (`eslint-config-next`)
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Node.js 20+ recommended
+- Node.js 20+
 - npm
 
 ### Install
@@ -63,153 +37,97 @@ Not included (future phases):
 npm install
 ```
 
-### Run development server
+### Run locally
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The embedded database is created, migrated, and seeded automatically on first use.
+Open [http://localhost:3000](http://localhost:3000). On first run, the embedded database is created, migrated, and seeded automatically.
 
-Optionally copy `.env.example` to `.env.local` to override the database directory, site origin, or add a Resend API key for transactional email.
+Optionally copy `.env.example` to `.env.local` to configure the database directory, site URL, or email delivery.
 
-### Database commands
+### Environment variables
 
-```bash
-npm run db:setup     # Apply migrations and seed without starting Next.js
-npm run db:generate  # Generate a migration after schema changes
-npm run db:push      # Push schema directly (prototype-only)
-npm run db:admin -- you@example.com  # Promote an existing account to admin
-npm run db:studio    # Inspect the database with Drizzle Studio
+```env
+PGLITE_DATA_DIR=./.data/elevaro
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+RESEND_API_KEY=
+EMAIL_FROM="ELEVARO <no-reply@your-domain.com>"
 ```
 
-### Quality checks
+- `NEXT_PUBLIC_SITE_URL` is used for secure cookies in HTTPS environments and for verification/reset links.
+- If `RESEND_API_KEY` is not set, verification and password-reset links are logged to the server console (and shown as dev links in local flows).
+
+## Database commands
 
 ```bash
-npm run lint
-npm run build
+npm run db:setup                 # Apply migrations and seed
+npm run db:generate              # Generate a migration after schema changes
+npm run db:push                  # Push schema directly (prototype-only)
+npm run db:admin -- you@email.com  # Promote an existing account to admin
+npm run db:studio                # Inspect the database with Drizzle Studio
 ```
+
+## Admin access
+
+1. Register or sign in with a normal account.
+2. Promote the account to admin:
+   ```bash
+   npm run db:admin -- you@email.com
+   ```
+3. Sign in and open `/admin` (or use the Admin link shown to admin users).
+
+Only signed-in admin users can access admin pages and admin actions. Signed-in non-admin users receive a 404 for admin routes.
 
 ## Routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Landing page and curated collections |
-| `/shop` | Full database-backed catalogue with filters and sorting |
-| `/shop/phones-tablets` | Category catalogue example |
-| `/products/apple-iphone-16-pro` | Product detail example |
-| `/login` | Sign in |
-| `/register` | Create an account |
-| `/forgot-password` | Request a password reset link |
-| `/reset-password` | Choose a new password with a reset token |
-| `/verify-email` | Confirm an email address |
-| `/cart` | Cart lines, quantity controls, and totals |
-| `/checkout` | Delivery details and simulated payment |
-| `/orders/[orderNumber]` | Order confirmation and detail |
-| `/account` | Protected account overview with recent orders |
-| `/account/orders` | Protected order history |
-| `/admin` | Protected admin dashboard |
-| `/admin/orders` | Protected order fulfilment list |
-| `/admin/products` | Protected inventory management |
-| `/admin/customers` | Protected customer management |
-| `/api/products` | Paginated and filterable product API |
-| `/api/categories` | Category API |
-| `/api/auth/session` | Current session API |
-| `/api/newsletter` | Newsletter subscription API |
-| `/api/health` | Database health check |
+| `/` | Homepage |
+| `/shop` | Product catalogue with filters and sorting |
+| `/shop/[category]` | Category catalogue |
+| `/products/[slug]` | Product detail page |
+| `/cart` | Cart |
+| `/checkout` | Checkout |
+| `/orders/[orderNumber]` | Order confirmation/detail |
+| `/login` `/register` | Sign in / create account |
+| `/forgot-password` `/reset-password` `/verify-email` | Password reset and email verification |
+| `/account` `/account/orders` | Account and order history |
+| `/admin` | Admin dashboard |
+| `/admin/orders` | Order management |
+| `/admin/products` | Product and inventory management |
+| `/admin/customers` | Customer management |
+| `/api/products` `/api/categories` `/api/auth/*` `/api/newsletter` `/api/health` | JSON/API endpoints |
 
-## Project Structure
+## Project structure
 
 ```text
 src/
-  app/
-    (auth)/             # Auth pages and server actions
-    account/            # Protected account and order history
-    admin/              # Admin dashboard, orders, products, customers
-    cart/               # Cart page and cart server actions
-    checkout/           # Checkout page and order server action
-    orders/             # Order confirmation and detail routes
-    api/                # Product, category, auth, newsletter, health APIs
-    login/              # Sign-in page
-    register/           # Registration page
-    shop/               # Full catalogue and category routes
-    products/           # Product detail routes
-    layout.tsx          # Global storefront shell and metadata
-  components/
-    admin/              # Admin navigation, product form, order controls
-    auth/               # Auth shell, forms, reset and verification
-    cart/               # Cart line items and order totals
-    checkout/           # Checkout form
-    orders/             # Order status badges and history list
-    layout/             # Welcome modal, header, nav, footer, logo
-    home/               # Homepage sections and client orchestration
-    products/           # Product card, grid, quick view, detail, add to cart
-    providers/          # Shared storefront search/quick-view state
-    shop/               # Catalogue filters, sorting, category navigation
-    ui/                 # Reusable UI primitives
-  data/                 # Demo products, categories, site config (seed source)
-  db/                   # Drizzle schema, PGlite client, seed pipeline
-  lib/
-    admin/              # Admin form state and product validation
-    auth/               # Password, session, tokens, verification, admin guards
-    commerce/           # Cart, order, totals, cookies, and checkout validation
-    db/                 # Database query layer
-  types/                # TypeScript domain types
-drizzle/                # Generated SQL migrations and metadata
-scripts/                # Database setup and admin promotion scripts
-docs/
-  PRD.md
-  PHASE-1.md
-  PHASE-2.md
-  PHASE-3.md
-  PHASE-4.md
-  PHASE-5.md
-public/
-  images/               # Local product, category, and editorial imagery
+  app/          # Routes, layouts, pages, API handlers, server actions
+  components/   # UI, storefront, cart/checkout, auth, admin components
+  data/         # Seed/source catalogue data
+  db/           # Drizzle schema, DB client, seeding
+  lib/          # Auth, commerce, catalog, admin, and data helpers
+  types/        # Shared TypeScript types
+drizzle/        # SQL migrations and metadata
+scripts/        # DB setup and admin promotion scripts
+public/images/  # Local product/category/editorial images
 ```
 
-## Key Features
+## Notes
 
-- **Responsive navigation** with accessible mobile drawer, active route states, and account access
-- **Catalogue filtering** by keyword, brand, availability, category, and sort
-- **Shareable catalogue URLs** for filtered and sorted views
-- **Database-backed catalogue** for shop, category, and product routes
-- **Product detail pages** with specifications, related products, and demo disclosures
-- **Global search dialog** over the demo catalogue with full-shop result links
-- **Quick view** over product cards, with links into the full product experience
-- **Authentication** with scrypt password hashing, httpOnly session cookies, and protected account pages
-- **Persistent carts** with guest carts that merge into the account cart on sign-in
-- **Server-priced cart and checkout** with quantity controls, free-shipping progress, and no client-trusted totals
-- **Simulated checkout** supporting card (marked paid) and pay-on-delivery (payment pending)
-- **Order history** with confirmation pages, immutable purchase snapshots, and protected customer history
-- **Admin console** for revenue, orders, inventory, and customers, guarded in pages and actions
-- **Inventory-aware checkout** that reserves stock, blocks oversells, and restores stock on cancellation
-- **Email verification and password reset** with hashed single-use tokens and session invalidation
-- **Rate limiting** on auth, newsletter, and checkout to blunt brute-force and spam
-- **Security headers** applied globally with the framework signature header disabled
-- **Newsletter form** with Zod validation, loading/success/error states, and persisted subscribers
-- **NGN formatting** via `Intl.NumberFormat` (no float money math)
+- Product prices, ratings, review counts, and availability are demonstration data.
+- Payments are simulated; no real card details are collected or charged.
+- Product images can use local paths (`/images/products/...`) or `https://` image URLs.
+- PGlite stores local data in `.data/` (git-ignored). Catalogue data is seeded from `src/data`.
+- Rate limiting is in-memory and intended for single-instance use.
 
-## Data & Content Notes
+## Scripts
 
-- Product prices, ratings, review counts, and availability are **illustrative demonstration data**.
-- No real delivery guarantees, certifications, partnerships, or verified business claims are presented.
-- Payments are simulated; no card details are collected and no real charge is made.
-- Email delivery requires a Resend API key; without one, verification and reset links are logged for development.
-- Rate limiting is process-local and suited to single-instance deployments.
-- External social links are placeholders.
-- Product, category, and editorial imagery is stored locally under `public/images` for reliable, offline-safe rendering.
-- PGlite stores local data under `.data/`, which is ignored by git. The catalogue is seeded from `src/data` on first run.
-
-## Documentation
-
-- `docs/PRD.md` — product requirements summary
-- `docs/PHASE-1.md` — landing page implementation details
-- `docs/PHASE-2.md` — storefront architecture, routes, and verification
-- `docs/PHASE-3.md` — database, API, authentication, and verification
-- `docs/PHASE-4.md` — cart, checkout, simulated payments, and order history
-- `docs/PHASE-5.md` — admin console, inventory, fulfilment, and production hardening
-
-## Next Milestone
-
-**Future work**: real payment gateway integration, an AI shopping assistant, a distributed rate-limit store, and a finalized Content Security Policy.
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run start
+```
